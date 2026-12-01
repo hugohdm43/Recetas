@@ -23,7 +23,6 @@
 </head>
 <body class="flex justify-center min-h-screen bg-stone-200/70 text-stone-900">
 
-  <!-- Contenedor Mobile-First -->
   <div id="app" class="w-full max-w-md bg-[#faf9f6] min-h-screen shadow-2xl relative flex flex-col overflow-x-hidden pb-28">
 
     <!-- Cabecera -->
@@ -96,7 +95,6 @@
     <div id="detailModal" class="fixed inset-0 z-50 hidden bg-stone-950/65 backdrop-blur-xs flex justify-center items-end sm:items-center">
       <div class="bg-[#faf9f6] w-full max-w-md h-[94vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar relative animate-sheet">
         
-        <!-- Imagen superior -->
         <div class="relative h-72 w-full bg-stone-200">
           <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/25 to-stone-950/30"></div>
@@ -118,10 +116,7 @@
           </div>
         </div>
 
-        <!-- Contenido de la receta -->
         <div class="p-5 space-y-6 pb-14">
-          
-          <!-- Ficha rápida -->
           <div class="grid grid-cols-3 gap-2 bg-white border border-stone-200/80 p-3.5 rounded-2xl text-center shadow-2xs">
             <div>
               <p class="text-[11px] text-stone-400 font-semibold uppercase">Tiempo</p>
@@ -139,7 +134,6 @@
 
           <p id="detailDesc" class="text-sm text-stone-600 leading-relaxed bg-amber-50/70 border border-amber-200/60 p-3.5 rounded-2xl"></p>
 
-          <!-- Ingredientes con checklist -->
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-lg font-extrabold text-stone-900">1. Qué necesitas</h3>
@@ -148,7 +142,6 @@
             <ul id="detailIngredients" class="space-y-2"></ul>
           </div>
 
-          <!-- Pasos detallados con progreso -->
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-lg font-extrabold text-stone-900">2. Paso a paso sin líos</h3>
@@ -157,7 +150,6 @@
             <ol id="detailSteps" class="space-y-3"></ol>
           </div>
 
-          <!-- Truco del vago -->
           <div id="detailTipBox" class="bg-stone-900 text-stone-100 p-4 rounded-2xl">
             <p class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">💡 Truco de Vago Pro</p>
             <p id="detailTip" class="text-sm text-stone-300 leading-relaxed"></p>
@@ -196,7 +188,6 @@
             <textarea id="aiPromptInput" rows="3" placeholder="Ej: Tengo dos huevos, un bote de garbanzos cocidos, tomate frito y queso rallado. Algo rápido..."
               class="w-full bg-white border border-amber-200 rounded-xl p-3 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
 
-            <!-- Ideas rápidas -->
             <div class="flex flex-wrap gap-1.5 mt-2.5">
               <button type="button" onclick="fillAiPrompt('Cena rápida en 10 minutos con pechuga de pollo y arroz ya cocido')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍗 Pollo y arroz</button>
               <button type="button" onclick="fillAiPrompt('Postre dulce en taza al microondas en 3 minutos con chocolate')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍫 Postre microondas</button>
@@ -204,7 +195,6 @@
             </div>
           </div>
 
-          <!-- Aviso / Campo rápido si no hay API Key guardada -->
           <div id="aiKeyInlineBox" class="hidden bg-white border border-stone-200 p-3.5 rounded-2xl space-y-2">
             <div class="flex items-center justify-between">
               <label class="text-xs font-extrabold text-stone-800">🔑 Pega tu API Key de Gemini (solo 1 vez)</label>
@@ -214,14 +204,15 @@
             <p class="text-[11px] text-stone-400">Se guarda solo en tu móvil, nunca se sube a internet.</p>
           </div>
 
-          <p id="aiErrorMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-xl"></p>
+          <p id="aiStatusMsg" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl"></p>
+          <p id="aiErrorMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-xl break-words"></p>
 
           <button type="button" id="generateAiBtn" onclick="generateRecipeWithAI()" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-extrabold py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
             <span>✨ Generar Receta Detallada</span>
           </button>
         </div>
 
-        <!-- PANEL MANUAL (También se rellena con el resultado de la IA para revisar y guardar) -->
+        <!-- PANEL MANUAL -->
         <form id="recipeForm" onsubmit="saveNewRecipe(event)" class="hidden space-y-4 pb-10">
           <div id="aiSuccessBanner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold p-3 rounded-xl">
             ✅ ¡Receta creada por la IA! Revisa los detalles, añade una foto si quieres y pulsa Guardar.
@@ -273,10 +264,7 @@
 
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Ingredientes con cantidades (uno por línea) *</label>
-            <textarea id="newIngredients" rows="4" required placeholder="2 huevos grandes
-1 bolsa de patatas paja
-50g de taquitos de jamón
-Aceite y sal" class="w-full bg-white border border-stone-200 rounded-xl p-3 text-sm"></textarea>
+            <textarea id="newIngredients" rows="4" required placeholder="2 huevos grandes&#10;1 bolsa de patatas paja&#10;50g de taquitos de jamón&#10;Aceite y sal" class="w-full bg-white border border-stone-200 rounded-xl p-3 text-sm"></textarea>
           </div>
 
           <div>
@@ -532,7 +520,7 @@ Aceite y sal" class="w-full bg-white border border-stone-200 rounded-xl p-3 text
           'Aceite de oliva virgen extra, vinagre y sal'
         ],
         steps: [
-          'Volcar los garbanzos en un colador y enjuagarlos bajo el grifo con agua fría durante 10 segundos hasta que deje de salir espuma.',
+          'Vuelca los garbanzos en un colador y enjuágalos bajo el grifo con agua fría durante 10 segundos hasta que deje de salir espuma.',
           'Escúrrelos bien y ponlos en un bol amplio.',
           'Corta el tomate en cuadraditos pequeños y añádelo al bol junto con la cebolleta picada.',
           'Abre las latas de atún, escúrrelas ligeramente y desmenúzalo por encima.',
@@ -801,15 +789,14 @@ Aceite y sal" class="w-full bg-white border border-stone-200 rounded-xl p-3 text
       renderRecipes();
     }
 
-    // Gestión de Creación y Pestañas IA / Manual
     function openCreateModal() {
       uploadedImageBase64 = '';
       document.getElementById('photoPreview').classList.add('hidden');
       document.getElementById('recipeForm').reset();
       document.getElementById('aiSuccessBanner').classList.add('hidden');
       document.getElementById('aiErrorMsg').classList.add('hidden');
+      document.getElementById('aiStatusMsg').classList.add('hidden');
       
-      // Mostrar caja rápida de API key si aún no está guardada
       if (!geminiApiKey) {
         document.getElementById('aiKeyInlineBox').classList.remove('hidden');
       } else {
@@ -847,13 +834,38 @@ Aceite y sal" class="w-full bg-white border border-stone-200 rounded-xl p-3 text
       document.getElementById('aiPromptInput').value = text;
     }
 
+    // Descubre automáticamente qué modelo tiene habilitado la API Key del usuario
+    async function detectWorkingModel(apiKey) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || 'API Key inválida o bloqueada.');
+      }
+      const validModels = (data.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => m.name.replace('models/', ''));
+
+      // Priorizar modelos flash rápidos y actuales
+      const preferred = validModels.find(name => name.includes('flash') && !name.includes('lite') && !name.includes('thinking'))
+        || validModels.find(name => name.includes('flash'))
+        || validModels.find(name => name.includes('pro'))
+        || validModels[0];
+
+      if (!preferred) {
+        throw new Error('Tu API Key no tiene modelos de texto habilitados.');
+      }
+      return preferred;
+    }
+
     async function generateRecipeWithAI() {
       const promptText = document.getElementById('aiPromptInput').value.trim();
       const inlineKey = document.getElementById('inlineApiKeyInput').value.trim();
       const errBox = document.getElementById('aiErrorMsg');
+      const statusBox = document.getElementById('aiStatusMsg');
       const btn = document.getElementById('generateAiBtn');
 
       errBox.classList.add('hidden');
+      statusBox.classList.add('hidden');
 
       if (inlineKey) {
         geminiApiKey = inlineKey;
@@ -875,10 +887,18 @@ Aceite y sal" class="w-full bg-white border border-stone-200 rounded-xl p-3 text
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Cocinando receta con IA...</span>';
+      btn.innerHTML = '<span>⏳ Conectando con Gemini...</span>';
 
-      const systemInstruction = `Eres un chef experto en "Recetas para Vagos": platos deliciosos, rápidos, manchando lo mínimo posible, pero explicados con todo lujo de detalles, cantidades exactas y tiempos claros para que nadie se pierda.
-Responde ÚNICAMENTE con un objeto JSON válido (sin bloques markdown \`\`\`json) con exactamente esta estructura:
+      try {
+        statusBox.textContent = '🔍 Buscando modelo disponible en tu cuenta...';
+        statusBox.classList.remove('hidden');
+
+        const modelName = await detectWorkingModel(geminiApiKey);
+        statusBox.textContent = `👨‍🍳 Escribiendo receta con ${modelName}...`;
+
+        const promptCompleto = `Eres un chef experto en "Recetas para Vagos": platos deliciosos, rápidos, manchando lo mínimo posible, explicados con todo lujo de detalles, cantidades exactas y tiempos claros para que cualquiera lo haga fácil.
+
+Devuelve ÚNICAMENTE un JSON válido (sin texto antes ni después, sin bloques markdown) con exactamente estas claves:
 {
   "title": "Nombre atractivo del plato",
   "category": "Una de estas: 5 Minutos, Desayunos, Almuerzos, Cenas, Postres",
@@ -889,32 +909,31 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin bloques markdown \`\`\`json
   "ingredients": ["ingrediente 1 con cantidad exacta", "ingrediente 2..."],
   "steps": ["Paso 1 muy claro y detallado con tiempos...", "Paso 2..."],
   "tip": "Un consejo práctico para ahorrar tiempo o no fregar"
-}`;
+}
 
-      try {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+Petición del usuario: ${promptText}`;
+
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{
-              parts: [{ text: `${systemInstruction}\n\nPetición del usuario: ${promptText}` }]
-            }],
-            generationConfig: {
-              temperature: 0.7,
-              responseMimeType: "application/json"
-            }
+            contents: [{ parts: [{ text: promptCompleto }] }]
           })
         });
 
         const data = await response.json();
         if (!response.ok) {
-          throw new Error(data.error?.message || 'Error al conectar con Gemini. Revisa tu API Key.');
+          throw new Error(data.error?.message || `Error ${response.status} al generar.`);
         }
 
-        const rawText = data.candidates[0].content.parts[0].text;
-        const recipeData = JSON.parse(rawText);
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) {
+          throw new Error('La IA no devolvió un formato válido. Inténtalo de nuevo.');
+        }
 
-        // Rellenar el formulario para revisar y guardar
+        const recipeData = JSON.parse(jsonMatch[0]);
+
         document.getElementById('newTitle').value = recipeData.title || '';
         document.getElementById('newCategory').value = ['5 Minutos', 'Desayunos', 'Almuerzos', 'Cenas', 'Postres'].includes(recipeData.category) ? recipeData.category : '5 Minutos';
         document.getElementById('newTime').value = recipeData.time || '15 min';
@@ -925,11 +944,13 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin bloques markdown \`\`\`json
         document.getElementById('newSteps').value = (recipeData.steps || []).join('\n');
         document.getElementById('newTip').value = recipeData.tip || '';
 
+        statusBox.classList.add('hidden');
         document.getElementById('aiSuccessBanner').classList.remove('hidden');
         switchCreateTab('manual');
 
       } catch (err) {
-        errBox.textContent = 'No se pudo generar: ' + err.message;
+        statusBox.classList.add('hidden');
+        errBox.textContent = 'Error: ' + err.message;
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
@@ -937,7 +958,6 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin bloques markdown \`\`\`json
       }
     }
 
-    // Ajustes API Key
     function openSettingsModal() {
       document.getElementById('settingsApiKeyInput').value = geminiApiKey;
       document.getElementById('settingsModal').classList.remove('hidden');
@@ -960,7 +980,6 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin bloques markdown \`\`\`json
       closeSettingsModal();
     }
 
-    // Imagen y Guardado
     function handleImageUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
