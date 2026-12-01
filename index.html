@@ -83,18 +83,29 @@
           <p class="text-xs text-stone-600 mt-1 leading-relaxed">Hazle una foto a tu nevera o despensa abierta. La IA detectará lo que tienes, buscará qué recetas de la app puedes hacer ahora mismo y te inventará una nueva con su foto.</p>
         </div>
 
-        <!-- Zona de subida/cámara -->
-        <label for="fridgePhotoInput" class="block cursor-pointer">
-          <div id="fridgeDropZone" class="border-2 border-dashed border-amber-300 bg-white/80 hover:bg-white rounded-2xl p-6 text-center transition">
-            <div id="fridgePlaceholder">
-              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-2.5 text-2xl">📸</div>
-              <p class="text-sm font-extrabold text-stone-800">Hacer foto o subir de galería</p>
-              <p class="text-[11px] text-stone-400 mt-1">Toca aquí para abrir la cámara o elegir imagen</p>
-            </div>
-            <img id="fridgePreviewImg" class="hidden w-full h-52 object-cover rounded-xl shadow-xs" />
+        <!-- Vista previa o placeholder -->
+        <div id="fridgeDropZone" class="border-2 border-dashed border-amber-300 bg-white/80 rounded-2xl p-4 text-center">
+          <div id="fridgePlaceholder" class="py-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-2 text-2xl">🧊</div>
+            <p class="text-xs font-bold text-stone-600">Elige cómo quieres capturar tu nevera</p>
           </div>
-          <input type="file" id="fridgePhotoInput" accept="image/*" onchange="handleFridgePhoto(event)" class="hidden" />
-        </label>
+          <img id="fridgePreviewImg" class="hidden w-full h-52 object-cover rounded-xl shadow-xs" />
+        </div>
+
+        <!-- Dos botones separados: Cámara directa vs Galería -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <label for="fridgeCameraInput" class="cursor-pointer bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-stone-950 font-extrabold text-xs py-3 px-3 rounded-2xl shadow-xs flex items-center justify-center gap-1.5 transition">
+            <span>📸</span>
+            <span>Hacer foto</span>
+            <input type="file" id="fridgeCameraInput" accept="image/*" capture="environment" onchange="handleFridgePhoto(event)" class="hidden" />
+          </label>
+
+          <label for="fridgeGalleryInput" class="cursor-pointer bg-white hover:bg-stone-50 active:scale-[0.98] text-stone-800 border border-stone-200 font-extrabold text-xs py-3 px-3 rounded-2xl shadow-2xs flex items-center justify-center gap-1.5 transition">
+            <span>🖼️</span>
+            <span>De galería</span>
+            <input type="file" id="fridgeGalleryInput" accept="image/*" onchange="handleFridgePhoto(event)" class="hidden" />
+          </label>
+        </div>
 
         <p id="fridgeStatusMsg" class="hidden text-xs font-semibold text-amber-800 bg-white border border-amber-200 p-3 rounded-xl"></p>
         <p id="fridgeErrorMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-xl break-words"></p>
@@ -104,7 +115,6 @@
         </button>
       </div>
 
-      <!-- Resultados del Escáner -->
       <div id="fridgeResults" class="hidden space-y-5 pb-6">
         <div class="bg-white border border-stone-200/80 p-4 rounded-3xl">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-400 mb-2.5">👀 He visto esto en tu nevera</h3>
@@ -172,16 +182,22 @@
       <div class="bg-[#faf9f6] w-full max-w-md h-[94vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar relative animate-sheet">
         
         <div class="relative h-72 w-full bg-stone-200">
-          <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
+          <img id="detailImg" src="" alt="" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/25 to-stone-950/30"></div>
           
           <button onclick="closeDetailModal()" class="absolute top-4 left-4 bg-white/95 backdrop-blur-md p-2.5 rounded-full text-stone-800 shadow-md active:scale-95 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
           </button>
 
-          <button id="deleteRecipeBtn" onclick="deleteCurrentRecipe()" class="hidden absolute top-4 right-4 bg-rose-500/95 backdrop-blur-md p-2.5 rounded-full text-white shadow-md">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-          </button>
+          <!-- Botones Editar y Eliminar -->
+          <div class="absolute top-4 right-4 flex items-center gap-2">
+            <button onclick="openEditCurrentRecipe()" title="Editar receta" class="bg-white/95 backdrop-blur-md p-2.5 rounded-full text-stone-800 hover:text-amber-600 shadow-md active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            </button>
+            <button id="deleteRecipeBtn" onclick="deleteCurrentRecipe()" title="Eliminar receta" class="hidden bg-rose-500/95 backdrop-blur-md p-2.5 rounded-full text-white shadow-md active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
 
           <div class="absolute bottom-4 left-5 right-5 text-white">
             <div class="flex items-center gap-2 mb-1.5">
@@ -208,7 +224,6 @@
             </div>
           </div>
 
-          <!-- Botón Añadir al Carrito -->
           <button id="addToCartDetailBtn" onclick="addCurrentRecipeToCart()" class="w-full bg-stone-900 hover:bg-stone-800 active:scale-[0.99] text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2.5 transition">
             <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             <span>Añadir ingredientes al carrito</span>
@@ -240,23 +255,23 @@
       </div>
     </div>
 
-    <!-- Modal Crear Receta (IA + Manual) -->
+    <!-- Modal Crear / Editar Receta (IA + Manual) -->
     <div id="createModal" class="fixed inset-0 z-50 hidden bg-stone-950/65 backdrop-blur-xs flex justify-center items-end sm:items-center">
       <div class="bg-[#faf9f6] w-full max-w-md h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar p-5 animate-sheet">
         
         <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-200">
-          <h2 class="text-xl font-extrabold text-stone-900">Añadir Receta</h2>
+          <h2 id="createModalHeading" class="text-xl font-extrabold text-stone-900">Añadir Receta</h2>
           <button onclick="closeCreateModal()" class="p-2 bg-stone-200/70 rounded-full text-stone-700">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 p-1 bg-stone-200/80 rounded-2xl mb-5">
+        <div id="createModeTabs" class="grid grid-cols-2 gap-2 p-1 bg-stone-200/80 rounded-2xl mb-5">
           <button type="button" id="tabAiBtn" onclick="switchCreateTab('ai')" class="py-2.5 rounded-xl text-xs font-extrabold bg-white text-stone-900 shadow-2xs transition flex items-center justify-center gap-1.5">
             <span>✨</span> Magia con IA
           </button>
           <button type="button" id="tabManualBtn" onclick="switchCreateTab('manual')" class="py-2.5 rounded-xl text-xs font-bold text-stone-600 transition flex items-center justify-center gap-1.5">
-            <span>✍️</span> Escribir a mano
+            <span>✍️</span> Escribir / Editar
           </button>
         </div>
 
@@ -264,7 +279,7 @@
         <div id="aiPanel" class="space-y-4">
           <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 p-4 rounded-2xl">
             <h3 class="text-sm font-extrabold text-stone-900 mb-1">Dime qué tienes y te invento la receta</h3>
-            <p class="text-xs text-stone-600 leading-relaxed mb-3">Escribe los ingredientes que te sobran o lo que te apetece comer. La IA redactará los pasos detallados y generará la foto del plato automáticamente.</p>
+            <p class="text-xs text-stone-600 leading-relaxed mb-3">Escribe los ingredientes que te sobran o lo que te apetece comer. La IA redactará los pasos detallados y generará la foto del plato con tu misma IA de Google.</p>
             
             <textarea id="aiPromptInput" rows="3" placeholder="Ej: Tengo dos huevos, un bote de garbanzos cocidos, tomate frito y queso rallado. Algo rápido..."
               class="w-full bg-white border border-amber-200 rounded-xl p-3 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
@@ -293,10 +308,10 @@
           </button>
         </div>
 
-        <!-- PANEL MANUAL / REVISIÓN -->
+        <!-- PANEL MANUAL / EDICIÓN -->
         <form id="recipeForm" onsubmit="saveNewRecipe(event)" class="hidden space-y-4 pb-10">
           <div id="aiSuccessBanner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold p-3 rounded-xl">
-            ✅ ¡Receta y foto creadas por la IA! Revisa los detalles y pulsa Guardar.
+            ✅ ¡Receta lista! Revisa los detalles o regenera la foto si quieres y pulsa Guardar.
           </div>
 
           <div>
@@ -333,12 +348,23 @@
           </div>
 
           <div>
-            <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center justify-between mb-1.5">
               <label class="block text-xs font-bold text-stone-700">Foto del plato</label>
-              <button type="button" onclick="regenerateCurrentAiPhoto()" class="text-[11px] font-bold text-amber-600 hover:underline">🔄 Regenerar foto IA</button>
+              <button type="button" id="regenPhotoBtn" onclick="regenerateCurrentAiPhoto()" class="text-[11px] font-extrabold text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full hover:bg-amber-100 transition">
+                🔄 Regenerar foto con IA
+              </button>
             </div>
             <img id="photoPreview" class="hidden mb-2 h-44 w-full object-cover rounded-2xl border border-stone-200 bg-stone-100" />
-            <input type="file" id="newPhotoFile" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-stone-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200" />
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                <span>📸 Hacer foto</span>
+                <input type="file" accept="image/*" capture="environment" onchange="handleImageUpload(event)" class="hidden" />
+              </label>
+              <label class="cursor-pointer bg-white border border-stone-200 hover:bg-stone-50 text-stone-700 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                <span>🖼️ Subir foto</span>
+                <input type="file" id="newPhotoFile" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
+              </label>
+            </div>
           </div>
 
           <div>
@@ -361,7 +387,7 @@
             <input type="text" id="newTip" placeholder="Ej. Usa papel de horno para no fregar la bandeja." class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
 
-          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-extrabold py-3.5 rounded-2xl shadow-lg shadow-amber-500/30 transition">
+          <button type="submit" id="saveRecipeSubmitBtn" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-extrabold py-3.5 rounded-2xl shadow-lg shadow-amber-500/30 transition">
             Guardar en Recetas para Vagos
           </button>
         </form>
@@ -400,6 +426,8 @@
   </div>
 
   <script>
+    const FIXED_EGGS_HAM_IMG = 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=800&q=80';
+
     const DEFAULT_RECIPES = [
       {
         id: 'vago_1',
@@ -409,7 +437,7 @@
         laziness: 'Pereza Máxima',
         tools: '1 sartén',
         servings: '1-2 pers.',
-        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=800&q=80',
+        image: FIXED_EGGS_HAM_IMG,
         description: 'El clásico de taberna española hecho en tiempo récord sin pelar ni cortar una sola patata. Crujiente, jugoso y listo antes de que te entre hambre de verdad.',
         ingredients: [
           '1 bolsa mediana de patatas fritas lisas',
@@ -671,14 +699,22 @@
     ];
 
     let recipes = JSON.parse(localStorage.getItem('vagos_recipes_v1')) || DEFAULT_RECIPES;
+    const vago1 = recipes.find(r => r.id === 'vago_1');
+    if (vago1 && vago1.image.includes('1525351484163')) {
+      vago1.image = FIXED_EGGS_HAM_IMG;
+      localStorage.setItem('vagos_recipes_v1', JSON.stringify(recipes));
+    }
+
     let favorites = JSON.parse(localStorage.getItem('vagos_favs_v1')) || ['vago_1', 'vago_2'];
     let shoppingCart = JSON.parse(localStorage.getItem('vagos_cart_v1')) || [];
     let geminiApiKey = localStorage.getItem('vagos_gemini_key') || '';
     let savedWorkingModel = localStorage.getItem('vagos_working_model') || '';
+    let savedImageModel = localStorage.getItem('vagos_working_img_model') || '';
     
     let currentCategory = 'Todas';
     let showOnlyFavs = false;
     let currentDetailId = null;
+    let editingRecipeId = null;
     let currentRecipeImageUrl = '';
     let lastAiImagePrompt = '';
     let fridgeImageBase64 = '';
@@ -699,25 +735,124 @@
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
-    // Genera una URL de fotografía gastronómica realista a partir de la descripción en inglés de la IA
-    function buildDishPhotoUrl(englishPrompt, fallbackTitle = 'delicious homemade meal') {
-      const cleanPrompt = (englishPrompt || fallbackTitle).trim();
-      const fullPrompt = `${cleanPrompt}, appetizing food photography, overhead 45 degree angle, natural soft daylight, served on ceramic plate, high resolution, realistic`;
-      const seed = Math.floor(Math.random() * 99999);
-      return `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=800&height=600&nologo=true&seed=${seed}`;
+    function compressBase64Image(dataUrl, maxWidth = 800, quality = 0.78) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, maxWidth / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
-    function regenerateCurrentAiPhoto() {
-      const title = document.getElementById('newTitle').value.trim();
-      const promptToUse = lastAiImagePrompt || title || 'delicious easy home cooked dish';
-      currentRecipeImageUrl = buildDishPhotoUrl(promptToUse, title);
+    // ==========================================
+    // GENERACIÓN DE FOTOS CON LA MISMA IA DE GOOGLE
+    // ==========================================
+    async function tryGenerateGoogleImageWithModel(modelName, apiKey, promptText) {
+      if (modelName.startsWith('imagen-')) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:predict?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            instances: [{ prompt: promptText }],
+            parameters: { sampleCount: 1, aspectRatio: '4:3' }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || res.status);
+        const b64 = data.predictions?.[0]?.bytesBase64Encoded;
+        if (!b64) throw new Error('Sin imagen en respuesta predict');
+        return `data:image/jpeg;base64,${b64}`;
+      }
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: {
+            responseModalities: ['IMAGE']
+          }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || res.status);
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+      if (!imgPart) throw new Error('Sin inlineData en respuesta');
+      const mime = imgPart.inlineData.mimeType || 'image/jpeg';
+      return `data:${mime};base64,${imgPart.inlineData.data}`;
+    }
+
+    async function generateDishPhotoWithGoogleAI(dishTitle, dishDescriptionOrPrompt) {
+      if (!geminiApiKey) {
+        return 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80';
+      }
+
+      const photoPrompt = `Realistic appetizing food photography of this homemade dish: ${dishTitle}. ${dishDescriptionOrPrompt}. Served on a nice plate on a kitchen table, natural soft daylight, sharp focus, no text or watermarks.`;
+
+      const defaultImgCandidates = [
+        'gemini-3-pro-image-preview',
+        'gemini-3.1-flash-image-preview',
+        'gemini-2.5-flash-image',
+        'imagen-3.0-generate-002'
+      ];
+
+      const candidates = savedImageModel
+        ? [savedImageModel, ...defaultImgCandidates.filter(m => m !== savedImageModel)]
+        : defaultImgCandidates;
+
+      for (const modelName of candidates) {
+        try {
+          const rawDataUrl = await tryGenerateGoogleImageWithModel(modelName, geminiApiKey, photoPrompt);
+          savedImageModel = modelName;
+          localStorage.setItem('vagos_working_img_model', modelName);
+          return await compressBase64Image(rawDataUrl, 800, 0.78);
+        } catch (err) {
+          if (savedImageModel === modelName) {
+            savedImageModel = '';
+            localStorage.removeItem('vagos_working_img_model');
+          }
+        }
+      }
+
+      return 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80';
+    }
+
+    async function regenerateCurrentAiPhoto() {
+      if (!geminiApiKey) {
+        openSettingsModal();
+        showToast('🔑 Pega primero tu API Key de Gemini');
+        return;
+      }
+
+      const btn = document.getElementById('regenPhotoBtn');
+      const title = document.getElementById('newTitle').value.trim() || 'Plato casero delicioso';
+      const desc = document.getElementById('newDesc').value.trim();
+      const promptToUse = lastAiImagePrompt || desc || title;
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Generando foto...';
+
+      const newPhoto = await generateDishPhotoWithGoogleAI(title, promptToUse);
+      currentRecipeImageUrl = newPhoto;
+
       const preview = document.getElementById('photoPreview');
       preview.src = currentRecipeImageUrl;
       preview.classList.remove('hidden');
-      showToast('📸 Generando nueva foto del plato...');
+
+      btn.disabled = false;
+      btn.textContent = '🔄 Regenerar foto con IA';
+      showToast('📸 Nueva foto generada con Google IA');
     }
 
-    // Navegación entre las 3 vistas principales
     function switchMainView(view) {
       const recipeFeed = document.getElementById('recipeFeed');
       const headerControls = document.getElementById('recipesHeaderControls');
@@ -949,6 +1084,7 @@
           const prev = document.getElementById('fridgePreviewImg');
           prev.src = fridgeImageBase64;
           prev.classList.remove('hidden');
+          showToast('📸 Foto lista para analizar');
         };
         img.src = e.target.result;
       };
@@ -1023,7 +1159,7 @@
 1. Identifica todos los alimentos e ingredientes que se ven en la imagen.
 2. Compara esos ingredientes con esta lista de recetas existentes del usuario: ${JSON.stringify(existingRecipesSummary)} y selecciona los IDs de las recetas que se puedan hacer (totalmente o casi totalmente) con lo que se ve en la foto.
 3. Inventa UNA receta nueva estilo "Receta para Vagos" (fácil, rápida, manchando poco, explicada paso a paso con cantidades exactas) usando principalmente los ingredientes de la foto.
-4. Incluye OBLIGATORIAMENTE el campo "imagePrompt" con una descripción visual detallada en inglés del plato final emplatado para generar su fotografía.
+4. Incluye OBLIGATORIAMENTE el campo "imagePrompt" con una descripción visual detallada en inglés del plato final emplatado.
 
 Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
 {
@@ -1036,7 +1172,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
     "laziness": "ej. Pereza Máxima",
     "tools": "ej. 1 sartén",
     "description": "Resumen apetitoso de 2 líneas",
-    "imagePrompt": "Detailed English visual description of the finished plated dish for food photography",
+    "imagePrompt": "Detailed English visual description of the finished plated dish",
     "ingredients": ["ingrediente 1 con cantidad", "ingrediente 2..."],
     "steps": ["Paso 1 detallado con tiempos...", "Paso 2..."],
     "tip": "Truco práctico para no fregar"
@@ -1075,8 +1211,9 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       }
 
       if (analysisData) {
+        statusBox.textContent = '📸 Generando foto del plato recomendado con Google IA...';
+        await renderFridgeResults(analysisData);
         statusBox.classList.add('hidden');
-        renderFridgeResults(analysisData);
         resultsBox.classList.remove('hidden');
       } else {
         statusBox.classList.add('hidden');
@@ -1088,7 +1225,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       btn.innerHTML = '<span>🔍 Analizar Nevera y Darme Ideas</span>';
     }
 
-    function renderFridgeResults(data) {
+    async function renderFridgeResults(data) {
       const itemsList = document.getElementById('detectedItemsList');
       const detected = data.detectedIngredients || [];
       itemsList.innerHTML = detected.length > 0
@@ -1102,7 +1239,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       if (matchedRecipes.length > 0) {
         matchingContainer.innerHTML = matchedRecipes.map(r => `
           <div onclick="openDetailModal('${r.id}')" class="flex items-center gap-3 p-3 bg-white border border-stone-200/80 rounded-2xl shadow-2xs active:scale-[0.99] transition cursor-pointer">
-            <img src="${r.image}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-stone-200" />
+            <img src="${r.image}" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-stone-200" />
             <div class="min-w-0 flex-1">
               <span class="text-[10px] font-extrabold uppercase text-amber-600">${r.category} · ${r.time}</span>
               <h4 class="text-sm font-extrabold text-stone-900 truncate">${r.title}</h4>
@@ -1120,7 +1257,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
 
       const newRecContainer = document.getElementById('recommendedNewRecipeCard');
       if (data.newRecipe) {
-        const generatedImgUrl = buildDishPhotoUrl(data.newRecipe.imagePrompt, data.newRecipe.title);
+        const generatedImgUrl = await generateDishPhotoWithGoogleAI(data.newRecipe.title, data.newRecipe.imagePrompt || data.newRecipe.description);
         lastFridgeRecommendedRecipe = {
           id: 'fridge_' + Date.now(),
           title: data.newRecipe.title || 'Receta de Nevera IA',
@@ -1199,7 +1336,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
         return `
           <article onclick="openDetailModal('${recipe.id}')" class="bg-white rounded-3xl overflow-hidden shadow-xs border border-stone-200/75 active:scale-[0.985] transition cursor-pointer">
             <div class="relative h-56 w-full bg-stone-200">
-              <img src="${recipe.image}" alt="${recipe.title}" loading="lazy" class="w-full h-full object-cover" />
+              <img src="${recipe.image}" alt="${recipe.title}" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'" loading="lazy" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/10 to-transparent"></div>
               
               <div class="absolute top-3.5 left-3.5 flex gap-1.5">
@@ -1359,11 +1496,15 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
     }
 
     // ==========================================
-    // CREACIÓN CON IA (CON FOTO OBLIGATORIA) Y MANUAL
+    // CREACIÓN CON IA, EDICIÓN DE RECETAS Y MANUAL
     // ==========================================
     function openCreateModal() {
+      editingRecipeId = null;
       currentRecipeImageUrl = '';
       lastAiImagePrompt = '';
+      document.getElementById('createModalHeading').textContent = 'Añadir Receta';
+      document.getElementById('saveRecipeSubmitBtn').textContent = 'Guardar en Recetas para Vagos';
+      document.getElementById('createModeTabs').classList.remove('hidden');
       document.getElementById('photoPreview').classList.add('hidden');
       document.getElementById('recipeForm').reset();
       document.getElementById('aiSuccessBanner').classList.add('hidden');
@@ -1380,7 +1521,45 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       document.getElementById('createModal').classList.remove('hidden');
     }
 
+    function openEditCurrentRecipe() {
+      const recipe = recipes.find(r => r.id === currentDetailId);
+      if (!recipe) return;
+
+      editingRecipeId = recipe.id;
+      currentRecipeImageUrl = recipe.image;
+      lastAiImagePrompt = '';
+
+      closeDetailModal();
+
+      document.getElementById('createModalHeading').textContent = 'Editar Receta';
+      document.getElementById('saveRecipeSubmitBtn').textContent = 'Guardar Cambios';
+      document.getElementById('createModeTabs').classList.add('hidden');
+      document.getElementById('aiSuccessBanner').classList.add('hidden');
+
+      document.getElementById('newTitle').value = recipe.title;
+      document.getElementById('newCategory').value = recipe.category;
+      document.getElementById('newTime').value = recipe.time;
+      document.getElementById('newLaziness').value = recipe.laziness || 'Cero esfuerzo';
+      document.getElementById('newTools').value = recipe.tools || '1 sartén';
+      document.getElementById('newDesc').value = recipe.description || '';
+      document.getElementById('newIngredients').value = (recipe.ingredients || []).join('\n');
+      document.getElementById('newSteps').value = (recipe.steps || []).join('\n');
+      document.getElementById('newTip').value = recipe.tip || '';
+
+      const preview = document.getElementById('photoPreview');
+      if (recipe.image) {
+        preview.src = recipe.image;
+        preview.classList.remove('hidden');
+      } else {
+        preview.classList.add('hidden');
+      }
+
+      switchCreateTab('manual');
+      document.getElementById('createModal').classList.remove('hidden');
+    }
+
     function closeCreateModal() {
+      editingRecipeId = null;
       document.getElementById('createModal').classList.add('hidden');
     }
 
@@ -1420,7 +1599,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
         const apiModels = (data.models || [])
           .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
           .map(m => m.name.replace('models/', ''))
-          .filter(name => !name.includes('2.5') && !name.includes('2.0') && !name.includes('1.5') && !name.includes('thinking') && !name.includes('embedding'));
+          .filter(name => !name.includes('2.5') && !name.includes('2.0') && !name.includes('1.5') && !name.includes('thinking') && !name.includes('embedding') && !name.includes('image'));
 
         return [...new Set([...priority, ...apiModels])];
       } catch {
@@ -1442,7 +1621,9 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
         geminiApiKey = inlineKey;
         localStorage.setItem('vagos_gemini_key', geminiApiKey);
         savedWorkingModel = '';
+        savedImageModel = '';
         localStorage.removeItem('vagos_working_model');
+        localStorage.removeItem('vagos_working_img_model');
         document.getElementById('aiKeyInlineBox').classList.add('hidden');
       }
 
@@ -1460,7 +1641,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Cocinando receta y foto...</span>';
+      btn.innerHTML = '<span>⏳ Cocinando receta...</span>';
 
       const promptCompleto = `Eres un chef experto en "Recetas para Vagos": platos deliciosos, rápidos, manchando lo mínimo posible, explicados con todo lujo de detalles, cantidades exactas y tiempos claros para que cualquiera lo haga fácil.
 
@@ -1486,7 +1667,7 @@ Petición del usuario: ${promptText}`;
       let lastError = 'No se pudo conectar con ningún modelo.';
 
       if (savedWorkingModel) {
-        statusBox.textContent = `⚡ Generando rápido con ${savedWorkingModel}...`;
+        statusBox.textContent = `⚡ Generando receta con ${savedWorkingModel}...`;
         statusBox.classList.remove('hidden');
         try {
           recipeData = await callModelWithOptionalImage(savedWorkingModel, geminiApiKey, promptCompleto);
@@ -1524,9 +1705,10 @@ Petición del usuario: ${promptText}`;
         document.getElementById('newSteps').value = (recipeData.steps || []).join('\n');
         document.getElementById('newTip').value = recipeData.tip || '';
 
-        // Generar obligatoriamente la foto del plato desde la descripción visual de la IA
-        lastAiImagePrompt = recipeData.imagePrompt || recipeData.title || '';
-        currentRecipeImageUrl = buildDishPhotoUrl(lastAiImagePrompt, recipeData.title);
+        statusBox.textContent = '📸 Generando foto realista del plato con Google IA...';
+        lastAiImagePrompt = recipeData.imagePrompt || recipeData.description || recipeData.title || '';
+        currentRecipeImageUrl = await generateDishPhotoWithGoogleAI(recipeData.title, lastAiImagePrompt);
+
         const preview = document.getElementById('photoPreview');
         preview.src = currentRecipeImageUrl;
         preview.classList.remove('hidden');
@@ -1557,7 +1739,9 @@ Petición del usuario: ${promptText}`;
       geminiApiKey = document.getElementById('settingsApiKeyInput').value.trim();
       localStorage.setItem('vagos_gemini_key', geminiApiKey);
       savedWorkingModel = '';
+      savedImageModel = '';
       localStorage.removeItem('vagos_working_model');
+      localStorage.removeItem('vagos_working_img_model');
       closeSettingsModal();
       showToast('🔑 API Key guardada');
     }
@@ -1565,8 +1749,10 @@ Petición del usuario: ${promptText}`;
     function clearSettingsApiKey() {
       geminiApiKey = '';
       savedWorkingModel = '';
+      savedImageModel = '';
       localStorage.removeItem('vagos_gemini_key');
       localStorage.removeItem('vagos_working_model');
+      localStorage.removeItem('vagos_working_img_model');
       document.getElementById('settingsApiKeyInput').value = '';
       closeSettingsModal();
     }
@@ -1575,27 +1761,16 @@ Petición del usuario: ${promptText}`;
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 800;
-          const scale = maxW / img.width;
-          canvas.width = maxW;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          currentRecipeImageUrl = canvas.toDataURL('image/jpeg', 0.75);
-          const preview = document.getElementById('photoPreview');
-          preview.src = currentRecipeImageUrl;
-          preview.classList.remove('hidden');
-        };
-        img.src = e.target.result;
+      reader.onload = async function(e) {
+        currentRecipeImageUrl = await compressBase64Image(e.target.result, 800, 0.78);
+        const preview = document.getElementById('photoPreview');
+        preview.src = currentRecipeImageUrl;
+        preview.classList.remove('hidden');
       };
       reader.readAsDataURL(file);
     }
 
-    function saveNewRecipe(e) {
+    async function saveNewRecipe(e) {
       e.preventDefault();
       const title = document.getElementById('newTitle').value.trim();
       const category = document.getElementById('newCategory').value;
@@ -1607,8 +1782,36 @@ Petición del usuario: ${promptText}`;
       const steps = document.getElementById('newSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
       const tip = document.getElementById('newTip').value.trim();
 
-      // Si se creó manualmente sin subir foto, también genera una foto automática del plato
-      const finalImage = currentRecipeImageUrl || buildDishPhotoUrl(title, title);
+      let finalImage = currentRecipeImageUrl;
+      if (!finalImage) {
+        finalImage = await generateDishPhotoWithGoogleAI(title, description);
+      }
+
+      if (editingRecipeId) {
+        const idx = recipes.findIndex(r => r.id === editingRecipeId);
+        if (idx !== -1) {
+          recipes[idx] = {
+            ...recipes[idx],
+            title,
+            category,
+            time,
+            laziness,
+            tools,
+            image: finalImage,
+            description,
+            ingredients,
+            steps,
+            tip
+          };
+        }
+        saveToStorage();
+        const editedId = editingRecipeId;
+        closeCreateModal();
+        renderRecipes();
+        openDetailModal(editedId);
+        showToast('✅ Receta actualizada');
+        return;
+      }
 
       const newRecipe = {
         id: 'custom_' + Date.now(),
@@ -1630,6 +1833,7 @@ Petición del usuario: ${promptText}`;
       saveToStorage();
       closeCreateModal();
       switchMainView('recipes');
+      showToast('✅ Receta guardada');
     }
 
     // Inicializar
