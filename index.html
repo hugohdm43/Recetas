@@ -3,55 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SaborApp - Recetas</title>
+  <title>Recetas para Vagos</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f3f4f6;
+      background-color: #f4f3ef;
       -webkit-tap-highlight-color: transparent;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-sheet { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
   </style>
 </head>
-<body class="flex justify-center min-h-screen bg-gray-100">
+<body class="flex justify-center min-h-screen bg-stone-200/70 text-stone-900">
 
   <!-- Contenedor Mobile-First -->
-  <div id="app" class="w-full max-w-md bg-white min-h-screen shadow-2xl relative flex flex-col overflow-x-hidden pb-24">
+  <div id="app" class="w-full max-w-md bg-[#faf9f6] min-h-screen shadow-2xl relative flex flex-col overflow-x-hidden pb-28">
 
     <!-- Cabecera -->
-    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md px-5 pt-5 pb-3 border-b border-gray-100">
-      <div class="flex items-center justify-between mb-3">
+    <header class="sticky top-0 z-20 bg-[#faf9f6]/95 backdrop-blur-md px-5 pt-5 pb-3.5 border-b border-stone-200/70">
+      <div class="flex items-center justify-between mb-3.5">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Tu Recetario</span>
-          <h1 class="text-2xl font-extrabold text-gray-900 tracking-tight">SaborApp</h1>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-600">Comer bien sin complicarse</span>
+          </div>
+          <h1 class="text-2xl font-extrabold text-stone-900 tracking-tight mt-0.5">Recetas para Vagos</h1>
         </div>
-        <button onclick="toggleFavoritesFilter()" id="favHeaderBtn" class="p-2.5 rounded-full bg-gray-50 text-gray-600 hover:bg-orange-50 hover:text-orange-500 transition">
-          <svg id="favHeaderIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-          </svg>
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="openSettingsModal()" title="Configurar IA" class="p-2.5 rounded-2xl bg-white border border-stone-200/80 text-stone-600 hover:text-amber-600 shadow-2xs transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+          <button onclick="toggleFavoritesFilter()" id="favHeaderBtn" class="p-2.5 rounded-2xl bg-white border border-stone-200/80 text-stone-600 hover:text-rose-500 shadow-2xs transition">
+            <svg id="favHeaderIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Buscador -->
       <div class="relative mb-3">
-        <input type="text" id="searchInput" oninput="renderRecipes()" placeholder="Buscar receta o ingrediente..."
-          class="w-full bg-gray-100 text-gray-800 placeholder-gray-400 text-sm rounded-2xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:bg-white transition" />
-        <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <input type="text" id="searchInput" oninput="renderRecipes()" placeholder="¿Qué tienes en la nevera? (ej. huevo, pasta, pollo)..."
+          class="w-full bg-white border border-stone-200/90 text-stone-800 placeholder-stone-400 text-sm rounded-2xl pl-10 pr-4 py-3 shadow-2xs focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition" />
+        <svg class="w-5 h-5 text-stone-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
 
       <!-- Categorías -->
-      <div id="categoryBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="setCategory('Todas')" class="cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900 text-white whitespace-nowrap transition">Todas</button>
-        <button onclick="setCategory('Desayunos')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 whitespace-nowrap transition">Desayunos</button>
-        <button onclick="setCategory('Almuerzos')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 whitespace-nowrap transition">Almuerzos</button>
-        <button onclick="setCategory('Cenas')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 whitespace-nowrap transition">Cenas</button>
-        <button onclick="setCategory('Rápidas')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 whitespace-nowrap transition">Rápidas</button>
-        <button onclick="setCategory('Postres')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 whitespace-nowrap transition">Postres</button>
+      <div id="categoryBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="setCategory('Todas')" class="cat-btn active px-4 py-1.5 rounded-full text-xs font-bold bg-stone-900 text-white whitespace-nowrap transition">Todas</button>
+        <button onclick="setCategory('Desayunos')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Desayunos</button>
+        <button onclick="setCategory('Almuerzos')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Almuerzos</button>
+        <button onclick="setCategory('Cenas')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Cenas</button>
+        <button onclick="setCategory('5 Minutos')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">5 Minutos</button>
+        <button onclick="setCategory('Postres')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Postres</button>
       </div>
     </header>
 
@@ -59,278 +75,537 @@
     <main id="recipeFeed" class="p-4 space-y-5 flex-1"></main>
 
     <!-- Barra Inferior -->
-    <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-gray-100 px-8 py-2.5 flex justify-between items-center z-20">
-      <button onclick="resetFilters()" class="flex flex-col items-center text-orange-500">
+    <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-stone-200/80 px-8 py-2.5 flex justify-between items-center z-20">
+      <button onclick="resetFilters()" class="flex flex-col items-center text-amber-600">
         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
-        <span class="text-[10px] font-bold mt-0.5">Explorar</span>
+        <span class="text-[10px] font-bold mt-0.5">Recetas</span>
       </button>
 
-      <button onclick="openCreateModal()" class=" -mt-7 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white w-14 h-14 rounded-full shadow-lg shadow-orange-500/40 flex items-center justify-center transition">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+      <button onclick="openCreateModal()" class="-mt-8 bg-gradient-to-tr from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-95 text-white px-5 h-14 rounded-full shadow-lg shadow-orange-500/35 flex items-center gap-2 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        <span class="text-xs font-extrabold tracking-wide">Nueva / IA</span>
       </button>
 
-      <button onclick="toggleFavoritesFilter()" class="flex flex-col items-center text-gray-400 hover:text-orange-500 transition">
+      <button onclick="toggleFavoritesFilter()" class="flex flex-col items-center text-stone-400 hover:text-rose-500 transition">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-        <span class="text-[10px] font-bold mt-0.5">Guardadas</span>
+        <span class="text-[10px] font-bold mt-0.5">Favoritas</span>
       </button>
     </nav>
 
     <!-- Modal Detalle de Receta -->
-    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex justify-center items-end sm:items-center">
-      <div class="bg-white w-full max-w-md h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar relative animate-slide-up">
-        <div class="relative h-72 w-full">
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-stone-950/65 backdrop-blur-xs flex justify-center items-end sm:items-center">
+      <div class="bg-[#faf9f6] w-full max-w-md h-[94vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar relative animate-sheet">
+        
+        <!-- Imagen superior -->
+        <div class="relative h-72 w-full bg-stone-200">
           <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
-          <button onclick="closeDetailModal()" class="absolute top-4 left-4 bg-white/90 backdrop-blur-md p-2.5 rounded-full text-gray-800 shadow-md">
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/25 to-stone-950/30"></div>
+          
+          <button onclick="closeDetailModal()" class="absolute top-4 left-4 bg-white/95 backdrop-blur-md p-2.5 rounded-full text-stone-800 shadow-md active:scale-95 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <button id="deleteRecipeBtn" onclick="deleteCurrentRecipe()" class="hidden absolute top-4 right-4 bg-red-500/90 backdrop-blur-md p-2.5 rounded-full text-white shadow-md">
+
+          <button id="deleteRecipeBtn" onclick="deleteCurrentRecipe()" class="hidden absolute top-4 right-4 bg-rose-500/95 backdrop-blur-md p-2.5 rounded-full text-white shadow-md">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           </button>
+
           <div class="absolute bottom-4 left-5 right-5 text-white">
-            <span id="detailCat" class="px-2.5 py-1 bg-orange-500 text-[11px] font-bold rounded-full uppercase"></span>
-            <h2 id="detailTitle" class="text-2xl font-extrabold mt-1.5 leading-tight"></h2>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span id="detailCat" class="px-2.5 py-0.5 bg-amber-500 text-stone-950 text-[11px] font-extrabold rounded-full uppercase"></span>
+              <span id="detailLaziness" class="px-2.5 py-0.5 bg-white/20 backdrop-blur-md text-white text-[11px] font-semibold rounded-full"></span>
+            </div>
+            <h2 id="detailTitle" class="text-2xl font-extrabold leading-tight"></h2>
           </div>
         </div>
 
-        <div class="p-5 space-y-6 pb-12">
-          <!-- Info rápida -->
-          <div class="grid grid-cols-3 gap-2 bg-orange-50/70 p-3.5 rounded-2xl text-center">
+        <!-- Contenido de la receta -->
+        <div class="p-5 space-y-6 pb-14">
+          
+          <!-- Ficha rápida -->
+          <div class="grid grid-cols-3 gap-2 bg-white border border-stone-200/80 p-3.5 rounded-2xl text-center shadow-2xs">
             <div>
-              <p class="text-[11px] text-gray-500 font-medium">Tiempo</p>
-              <p id="detailTime" class="text-sm font-bold text-gray-900"></p>
+              <p class="text-[11px] text-stone-400 font-semibold uppercase">Tiempo</p>
+              <p id="detailTime" class="text-sm font-extrabold text-stone-900 mt-0.5"></p>
             </div>
-            <div class="border-x border-orange-200/60">
-              <p class="text-[11px] text-gray-500 font-medium">Dificultad</p>
-              <p id="detailDiff" class="text-sm font-bold text-gray-900"></p>
+            <div class="border-x border-stone-200">
+              <p class="text-[11px] text-stone-400 font-semibold uppercase">Cacharros</p>
+              <p id="detailTools" class="text-sm font-extrabold text-stone-900 mt-0.5"></p>
             </div>
             <div>
-              <p class="text-[11px] text-gray-500 font-medium">Raciones</p>
-              <p id="detailServings" class="text-sm font-bold text-gray-900"></p>
+              <p class="text-[11px] text-stone-400 font-semibold uppercase">Raciones</p>
+              <p id="detailServings" class="text-sm font-extrabold text-stone-900 mt-0.5"></p>
             </div>
           </div>
 
-          <p id="detailDesc" class="text-sm text-gray-600 leading-relaxed"></p>
+          <p id="detailDesc" class="text-sm text-stone-600 leading-relaxed bg-amber-50/70 border border-amber-200/60 p-3.5 rounded-2xl"></p>
 
-          <!-- Ingredientes interactivos -->
+          <!-- Ingredientes con checklist -->
           <div>
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-extrabold text-gray-900">Ingredientes</h3>
-              <span class="text-xs text-gray-400">Toca para marcar</span>
+              <h3 class="text-lg font-extrabold text-stone-900">1. Qué necesitas</h3>
+              <span id="ingCounter" class="text-xs font-bold text-amber-600 bg-amber-100/80 px-2.5 py-0.5 rounded-full"></span>
             </div>
             <ul id="detailIngredients" class="space-y-2"></ul>
           </div>
 
-          <!-- Pasos -->
+          <!-- Pasos detallados con progreso -->
           <div>
-            <h3 class="text-lg font-extrabold text-gray-900 mb-3">Preparación</h3>
-            <ol id="detailSteps" class="space-y-4"></ol>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-extrabold text-stone-900">2. Paso a paso sin líos</h3>
+              <span class="text-xs text-stone-400">Toca cada paso al terminar</span>
+            </div>
+            <ol id="detailSteps" class="space-y-3"></ol>
+          </div>
+
+          <!-- Truco del vago -->
+          <div id="detailTipBox" class="bg-stone-900 text-stone-100 p-4 rounded-2xl">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">💡 Truco de Vago Pro</p>
+            <p id="detailTip" class="text-sm text-stone-300 leading-relaxed"></p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal Crear Receta -->
-    <div id="createModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex justify-center items-end sm:items-center">
-      <div class="bg-white w-full max-w-md h-[90vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar p-5">
-        <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
-          <h2 class="text-xl font-extrabold text-gray-900">Nueva Receta</h2>
-          <button onclick="closeCreateModal()" class="p-2 bg-gray-100 rounded-full text-gray-600">
+    <!-- Modal Crear Receta (IA + Manual) -->
+    <div id="createModal" class="fixed inset-0 z-50 hidden bg-stone-950/65 backdrop-blur-xs flex justify-center items-end sm:items-center">
+      <div class="bg-[#faf9f6] w-full max-w-md h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar p-5 animate-sheet">
+        
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-200">
+          <h2 class="text-xl font-extrabold text-stone-900">Añadir Receta</h2>
+          <button onclick="closeCreateModal()" class="p-2 bg-stone-200/70 rounded-full text-stone-700">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
-        <form id="recipeForm" onsubmit="saveNewRecipe(event)" class="space-y-4 pb-8">
+        <!-- Selector de Modo: IA vs Manual -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-stone-200/80 rounded-2xl mb-5">
+          <button type="button" id="tabAiBtn" onclick="switchCreateTab('ai')" class="py-2.5 rounded-xl text-xs font-extrabold bg-white text-stone-900 shadow-2xs transition flex items-center justify-center gap-1.5">
+            <span>✨</span> Magia con IA
+          </button>
+          <button type="button" id="tabManualBtn" onclick="switchCreateTab('manual')" class="py-2.5 rounded-xl text-xs font-bold text-stone-600 transition flex items-center justify-center gap-1.5">
+            <span>✍️</span> Escribir a mano
+          </button>
+        </div>
+
+        <!-- PANEL IA -->
+        <div id="aiPanel" class="space-y-4">
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 p-4 rounded-2xl">
+            <h3 class="text-sm font-extrabold text-stone-900 mb-1">Dime qué tienes y te invento la receta</h3>
+            <p class="text-xs text-stone-600 leading-relaxed mb-3">Escribe los ingredientes que te sobran o lo que te apetece comer sin manchar mucho. La IA redactará los pasos detallados por ti.</p>
+            
+            <textarea id="aiPromptInput" rows="3" placeholder="Ej: Tengo dos huevos, un bote de garbanzos cocidos, tomate frito y queso rallado. Algo rápido..."
+              class="w-full bg-white border border-amber-200 rounded-xl p-3 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+
+            <!-- Ideas rápidas -->
+            <div class="flex flex-wrap gap-1.5 mt-2.5">
+              <button type="button" onclick="fillAiPrompt('Cena rápida en 10 minutos con pechuga de pollo y arroz ya cocido')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍗 Pollo y arroz</button>
+              <button type="button" onclick="fillAiPrompt('Postre dulce en taza al microondas en 3 minutos con chocolate')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍫 Postre microondas</button>
+              <button type="button" onclick="fillAiPrompt('Algo con pasta, atún de lata y lo típico de despensa')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍝 Pasta y atún</button>
+            </div>
+          </div>
+
+          <!-- Aviso / Campo rápido si no hay API Key guardada -->
+          <div id="aiKeyInlineBox" class="hidden bg-white border border-stone-200 p-3.5 rounded-2xl space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-extrabold text-stone-800">🔑 Pega tu API Key de Gemini (solo 1 vez)</label>
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-[11px] font-bold text-amber-600 underline">Conseguir gratis</a>
+            </div>
+            <input type="password" id="inlineApiKeyInput" placeholder="AIzaSy..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs" />
+            <p class="text-[11px] text-stone-400">Se guarda solo en tu móvil, nunca se sube a internet.</p>
+          </div>
+
+          <p id="aiErrorMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-xl"></p>
+
+          <button type="button" id="generateAiBtn" onclick="generateRecipeWithAI()" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-extrabold py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
+            <span>✨ Generar Receta Detallada</span>
+          </button>
+        </div>
+
+        <!-- PANEL MANUAL (También se rellena con el resultado de la IA para revisar y guardar) -->
+        <form id="recipeForm" onsubmit="saveNewRecipe(event)" class="hidden space-y-4 pb-10">
+          <div id="aiSuccessBanner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold p-3 rounded-xl">
+            ✅ ¡Receta creada por la IA! Revisa los detalles, añade una foto si quieres y pulsa Guardar.
+          </div>
+
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Nombre del plato *</label>
-            <input type="text" id="newTitle" required placeholder="Ej. Tortilla de patatas jugosa" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-orange-500" />
+            <label class="block text-xs font-bold text-stone-700 mb-1">Nombre del plato *</label>
+            <input type="text" id="newTitle" required placeholder="Ej. Huevos rotos versión vaga en microondas" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Categoría</label>
-              <select id="newCategory" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Categoría</label>
+              <select id="newCategory" class="w-full bg-white border border-stone-200 rounded-xl px-3 py-2.5 text-sm">
+                <option value="5 Minutos">5 Minutos</option>
                 <option value="Almuerzos">Almuerzos</option>
-                <option value="Desayunos">Desayunos</option>
                 <option value="Cenas">Cenas</option>
-                <option value="Rápidas">Rápidas</option>
+                <option value="Desayunos">Desayunos</option>
                 <option value="Postres">Postres</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Tiempo</label>
-              <input type="text" id="newTime" value="25 min" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+              <label class="block text-xs font-bold text-stone-700 mb-1">Tiempo total</label>
+              <input type="text" id="newTime" value="15 min" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Nivel de pereza</label>
+              <input type="text" id="newLaziness" value="Cero esfuerzo" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Cacharros a fregar</label>
+              <input type="text" id="newTools" value="1 sartén" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Foto del plato (desde tu galería o cámara)</label>
-            <input type="file" id="newPhotoFile" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-orange-50 file:text-orange-600 hover:file:bg-orange-100" />
-            <img id="photoPreview" class="hidden mt-2 h-32 w-full object-cover rounded-xl border border-gray-200" />
+            <label class="block text-xs font-bold text-stone-700 mb-1">Foto del plato (opcional)</label>
+            <input type="file" id="newPhotoFile" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-stone-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200" />
+            <img id="photoPreview" class="hidden mt-2 h-36 w-full object-cover rounded-xl border border-stone-200" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Descripción corta</label>
-            <input type="text" id="newDesc" placeholder="Un breve resumen apetitoso..." class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <label class="block text-xs font-bold text-stone-700 mb-1">Resumen apetitoso</label>
+            <textarea id="newDesc" rows="2" placeholder="¿Por qué merece la pena hacer esta receta?" class="w-full bg-white border border-stone-200 rounded-xl p-3 text-sm"></textarea>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Ingredientes (uno por línea) *</label>
-            <textarea id="newIngredients" rows="4" required placeholder="4 huevos
-3 patatas medianas
-Aceite de oliva
-Sal al gusto" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm"></textarea>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Ingredientes con cantidades (uno por línea) *</label>
+            <textarea id="newIngredients" rows="4" required placeholder="2 huevos grandes
+1 bolsa de patatas paja
+50g de taquitos de jamón
+Aceite y sal" class="w-full bg-white border border-stone-200 rounded-xl p-3 text-sm"></textarea>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Pasos de preparación (uno por línea) *</label>
-            <textarea id="newSteps" rows="4" required placeholder="Pelar y cortar las patatas en láminas finas.
-Freír a fuego medio hasta que estén tiernas.
-Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm"></textarea>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Pasos detallados (uno por línea) *</label>
+            <textarea id="newSteps" rows="5" required placeholder="Explica cada paso con claridad y tiempos exactos..." class="w-full bg-white border border-stone-200 rounded-xl p-3 text-sm"></textarea>
           </div>
 
-          <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-orange-500/30 transition">
-            Guardar Receta en mi Móvil
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Truco de Vago (opcional)</label>
+            <input type="text" id="newTip" placeholder="Ej. Usa papel de horno para no fregar la bandeja." class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-extrabold py-3.5 rounded-2xl shadow-lg shadow-amber-500/30 transition">
+            Guardar en Recetas para Vagos
           </button>
         </form>
       </div>
     </div>
+
+    <!-- Modal Ajustes API Key -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-stone-950/65 backdrop-blur-xs flex justify-center items-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-stone-900">Ajustes de IA</h3>
+          <button onclick="closeSettingsModal()" class="p-1.5 bg-stone-100 rounded-full text-stone-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          Para usar el generador de recetas con IA, pega tu clave gratuita de <strong>Google AI Studio</strong>. Se guarda solo en este dispositivo de forma privada.
+        </p>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Tu Gemini API Key</label>
+          <input type="password" id="settingsApiKeyInput" placeholder="AIzaSy..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="saveSettingsApiKey()" class="flex-1 bg-stone-900 text-white text-xs font-extrabold py-3 rounded-xl">Guardar Clave</button>
+          <button onclick="clearSettingsApiKey()" class="px-4 bg-rose-50 text-rose-600 text-xs font-bold py-3 rounded-xl">Borrar</button>
+        </div>
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="block text-center text-xs font-bold text-amber-600 underline pt-1">
+          Obtener API Key gratuita en Google AI Studio →
+        </a>
+      </div>
+    </div>
+
   </div>
 
   <script>
     const DEFAULT_RECIPES = [
       {
-        id: '1',
-        title: 'Tostadas de Aguacate y Huevo Poché',
-        category: 'Desayunos',
-        time: '15 min',
-        difficulty: 'Fácil',
-        servings: '2 pers.',
+        id: 'vago_1',
+        title: 'Huevos Rotos Express con Patatas de Bolsa',
+        category: '5 Minutos',
+        time: '7 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 sartén',
+        servings: '1-2 pers.',
         image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=800&q=80',
-        description: 'Pan de masa madre crujiente coronado con aguacate cremoso, huevo poché perfecto y un toque de semillas.',
-        ingredients: ['2 rebanadas de pan de masa madre', '1 aguacate maduro', '2 huevos frescos', '1 chorrito de zumo de limón', 'Semillas de sésamo y chile en escamas', 'Sal y pimienta negra'],
-        steps: ['Tuesta las rebanadas de pan hasta que estén doradas y crujientes.', 'Machaca el aguacate con un tenedor junto con el zumo de limón, sal y pimienta.', 'Hierve agua con una cucharada de vinagre, crea un remolino y cocina los huevos durante 3 minutos.', 'Unta el aguacate sobre el pan, coloca el huevo poché encima y decora con semillas.']
+        description: 'El clásico de taberna española hecho en tiempo récord sin pelar ni cortar una sola patata. Crujiente, jugoso y listo antes de que te entre hambre de verdad.',
+        ingredients: [
+          '1 bolsa mediana de patatas fritas lisas de buena calidad (estilo artesanas o churrería)',
+          '3 huevos camperos grandes',
+          '80g de taquitos de jamón serrano o chorizo picado',
+          '2 cucharadas de aceite de oliva virgen extra',
+          '1 pizca de sal y pimentón dulce (opcional)'
+        ],
+        steps: [
+          'Vacía la bolsa de patatas fritas directamente en una fuente o plato grande apto para servir.',
+          'Pon las 2 cucharadas de aceite a calentar a fuego medio-alto en una sartén antiadherente durante 1 minuto.',
+          'Casca los 3 huevos dentro de la sartén con cuidado de no romper las yemas. Añade una pizca de sal solo sobre las claras.',
+          'Cocina los huevos durante 2 minutos y medio hasta que la clara esté cuajada y con puntilla dorada, pero la yema siga completamente líquida.',
+          'En los últimos 20 segundos, echa los taquitos de jamón en un hueco de la sartén solo para que suelten su aroma sin llegar a secarse.',
+          'Desliza los huevos y el jamón justo encima de las patatas. Con un cuchillo y tenedor, rompe las yemas y mezcla todo en la mesa para que las patatas se empapen.'
+        ],
+        tip: 'Si no quieres ni encender el fuego, pon las patatas en un plato hondo, casca los huevos encima, pincha ligeramente las yemas con un palillo para que no exploten y mételo al microondas 1 minuto y 30 segundos a máxima potencia.'
       },
       {
-        id: '2',
-        title: 'Pasta Cremosa al Pesto y Burrata',
+        id: 'vago_2',
+        title: 'Pasta Cremosa en Una Sola Olla (Sin Escurrir)',
         category: 'Almuerzos',
-        time: '20 min',
-        difficulty: 'Fácil',
-        servings: '2 pers.',
-        image: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80',
-        description: 'Rigatoni al dente envueltos en salsa pesto casera con tomates cherry asados y burrata fresca.',
-        ingredients: ['250g de pasta corta (rigatoni o penne)', '3 cucharadas de salsa pesto genovés', '1 bola de queso burrata fresca', '150g de tomates cherry', 'Piñones tostados y albahaca fresca'],
-        steps: ['Cuece la pasta en abundante agua con sal siguiendo el tiempo del paquete.', 'Saltea los tomates cherry en una sartén con un hilo de aceite hasta que se ablanden.', 'Escurre la pasta reservando medio vaso del agua de cocción y mézclala con el pesto y los tomates.', 'Sirve en platos hondos y coloca media burrata fresca encima de cada ración.']
-      },
-      {
-        id: '3',
-        title: 'Salmón Glaseado con Miel y Soja',
-        category: 'Cenas',
-        time: '25 min',
-        difficulty: 'Media',
-        servings: '2 pers.',
-        image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
-        description: 'Lomos de salmón jugosos con un glaseado caramelizado dulce y salado acompañados de verduras salteadas.',
-        ingredients: ['2 lomos de salmón fresco', '3 cucharadas de salsa de soja', '2 cucharadas de miel', '1 diente de ajo picado', 'Brócoli y espárragos verdes', 'Semillas de sésamo'],
-        steps: ['Mezcla en un bol la salsa de soja, la miel y el ajo picado.', 'Dora el salmón en una sartén caliente 3 minutos por el lado de la piel.', 'Da la vuelta al salmón, vierte la salsa y deja reducir 3-4 minutos bañando el pescado.', 'Acompaña con las verduras salteadas y espolvorea sésamo por encima.']
-      },
-      {
-        id: '4',
-        title: 'Tacos de Pollo Crujiente y Pico de Gallo',
-        category: 'Rápidas',
-        time: '20 min',
-        difficulty: 'Fácil',
-        servings: '3 pers.',
-        image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
-        description: 'Tortillas calientes rellenas de tiras de pollo especiadas, salsa fresca de tomate y crema de lima.',
-        ingredients: ['6 tortillas de maíz o trigo', '300g de pechuga de pollo en tiras', '2 tomates maduros picados', '1/2 cebolla morada', 'Cilantro fresco y zumo de 1 lima', '1 cucharadita de pimentón y comino'],
-        steps: ['Sazona el pollo con pimentón, comino, sal y pimienta, y saltéalo a fuego fuerte hasta dorar.', 'Prepara el pico de gallo mezclando el tomate, la cebolla, el cilantro y el zumo de lima.', 'Calienta las tortillas en una sartén seca 20 segundos por cada lado.', 'Monta los tacos con el pollo caliente y el pico de gallo fresco por encima.']
-      },
-      {
-        id: '5',
-        title: 'Tarta de Queso Cremosa al Horno',
-        category: 'Postres',
-        time: '45 min',
-        difficulty: 'Fácil',
-        servings: '6 pers.',
-        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80',
-        description: 'Estilo San Sebastián: tostada por fuera y ultra cremosa por dentro, sin necesidad de base de galleta.',
-        ingredients: ['500g de queso crema a temperatura ambiente', '250ml de nata para montar (35% MG)', '4 huevos grandes', '150g de azúcar', '1 cucharada de harina de trigo'],
-        steps: ['Precalienta el horno a 210°C y forra un molde redondo con papel de horno humedecido.', 'Bate el queso crema con el azúcar hasta que no queden grumos.', 'Añade los huevos uno a uno, luego la nata y finalmente la harina tamizada.', 'Hornea durante 25-30 minutos hasta que esté dorada por arriba pero tiemble en el centro. Deja enfriar antes de desmoldar.']
-      },
-      {
-        id: '6',
-        title: 'Bowl Mediterráneo de Quinoa y Falafel',
-        category: 'Almuerzos',
-        time: '25 min',
-        difficulty: 'Fácil',
-        servings: '2 pers.',
-        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
-        description: 'Un plato completo, colorido y lleno de sabor con hummus cremoso, pepino, aceitunas y falafel crujiente.',
-        ingredients: ['150g de quinoa cocida', '6 unidades de falafel', '2 cucharadas de hummus', '1/2 pepino en rodajas', 'Tomates cherry y aceitunas negras', 'Aceite de oliva virgen extra'],
-        steps: ['Dora los falafel en sartén o freidora de aire durante 8 minutos.', 'Coloca una base de quinoa cocida en dos boles amplios.', 'Distribuye alrededor el pepino, los tomates, las aceitunas y una cucharada generosa de hummus.', 'Añade los falafel calientes y aliña con aceite de oliva.']
-      },
-      {
-        id: '7',
-        title: 'Tortitas Esponjosas de Avena y Plátano',
-        category: 'Desayunos',
         time: '15 min',
-        difficulty: 'Fácil',
+        laziness: 'Cero esfuerzo',
+        tools: '1 olla',
         servings: '2 pers.',
-        image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
-        description: 'Tortitas saludables sin azúcares refinados, tiernas por dentro y perfectas con frutos rojos y miel.',
-        ingredients: ['1 plátano maduro', '2 huevos', '80g de copos de avena', '1 cucharadita de levadura química', 'Canela al gusto', 'Arándanos y miel para acompañar'],
-        steps: ['Tritura en la batidora el plátano, los huevos, la avena, la levadura y la canela hasta obtener una masa homogénea.', 'Engrasa ligeramente una sartén antiadherente a fuego medio.', 'Vierte pequeñas porciones de masa y cocina 2 minutos hasta que salgan burbujas, luego da la vuelta.', 'Sirve apiladas con arándanos frescos y un hilo de miel.']
+        image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80',
+        description: 'La pasta se cuece directamente en su propia salsa, soltando el almidón natural para crear una crema espectacular sin tener que usar escurridor ni manchar otra sartén.',
+        ingredients: [
+          '200g de pasta corta (macarrones, hélices o plumas)',
+          '450ml de caldo de pollo o verduras (o agua con media pastilla de caldo)',
+          '150ml de tomate triturado natural o frito',
+          '100g de queso crema (tipo Philadelphia) o queso rallado que funda bien',
+          '1 cucharadita de ajo en polvo y 1 de orégano seco',
+          '1 lata de atún al natural o taquitos de pavo (opcional)'
+        ],
+        steps: [
+          'Mete en una olla mediana la pasta cruda, el caldo, el tomate triturado, el ajo en polvo y el orégano. Todo junto en frío.',
+          'Enciende el fuego al máximo hasta que empiece a hervir con burbujas fuertes.',
+          'Baja el fuego a nivel medio y deja cocer destapado durante 10-11 minutos, removiendo cada 2 minutos para que no se pegue al fondo.',
+          'Cuando veas que queda apenas un dedo de líquido en el fondo y la pasta está tierna, apaga el fuego.',
+          'Añade inmediatamente el queso crema (y el atún escurrido si usas) y remueve con energía durante 30 segundos hasta que se forme una salsa cremosa y brillante.'
+        ],
+        tip: 'Respeta la proporción de líquido (aproximadamente el doble de volumen que de pasta). Si ves que se seca antes de estar blanda, añade un chorrito de agua caliente.'
       },
       {
-        id: '8',
-        title: 'Wok Rápido de Ternera y Verduras',
+        id: 'vago_3',
+        title: 'Salmón con Verduras al Papel de Horno',
         category: 'Cenas',
         time: '18 min',
-        difficulty: 'Fácil',
-        servings: '2 pers.',
-        image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
-        description: 'Tiras de ternera tiernas salteadas a fuego vivo con pimientos crujientes y salsa oriental.',
-        ingredients: ['250g de filete de ternera en tiras finas', '1 pimiento rojo y 1 pimiento verde', '1 zanahoria en bastones', '3 cucharadas de salsa de soja', '1 cucharadita de jengibre rallado', 'Aceite de sésamo o girasol'],
-        steps: ['Calienta el wok o sartén amplia a fuego muy alto con un poco de aceite.', 'Saltea la ternera 2 minutos para que se selle y retírala a un plato.', 'Saltea las verduras cortadas en tiras durante 4 minutos para que queden al dente.', 'Devuelve la carne, añade la soja y el jengibre, mezcla 1 minuto y sirve al instante.']
+        laziness: 'Sin fregar',
+        tools: '1 bandeja limpia',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
+        description: 'Cocinado en papillote (envuelto en papel de horno): se hace en su propio vapor en 15 minutos, queda súper jugoso y cuando acabas tiras el papel a la basura y la bandeja está limpia.',
+        ingredients: [
+          '1 lomo de salmón fresco (sin espinas, unos 180g)',
+          '1 puñado de tomates cherry enteros',
+          '1/2 calabacín cortado en medias lunas finas',
+          '1 cucharada de salsa de soja (o aceite de oliva y limón)',
+          'Pimienta negra molida y un poco de eneldo o ajo en polvo'
+        ],
+        steps: [
+          'Precalienta el horno a 200°C (o la freidora de aire a 190°C) mientras preparas el paquete.',
+          'Corta un trozo grande de papel de horno (unos 40 cm) y pon en el centro la cama de calabacín y los tomates cherry.',
+          'Coloca el lomo de salmón encima de las verduras con la piel hacia abajo.',
+          'Riégalo con la cucharada de salsa de soja (o un chorro de aceite de oliva y zumo de limón) y espolvorea pimienta negra.',
+          'Dobla los bordes del papel hacia arriba y enróllalos como un caramelo gigante para que quede cerrado herméticamente y no escape el vapor.',
+          'Hornea durante 14 minutos exactos (12 minutos si usas freidora de aire). Abre el paquete con cuidado con el vapor caliente y come directamente.'
+        ],
+        tip: 'Puedes hacer esto mismo con filetes de merluza, pechuga de pollo fileteada o incluso con pescado congelado añadiendo 4 minutos extra.'
       },
       {
-        id: '9',
-        title: 'Quesadillas de Champiñones y Queso Fundido',
-        category: 'Rápidas',
-        time: '12 min',
-        difficulty: 'Fácil',
-        servings: '2 pers.',
+        id: 'vago_4',
+        title: 'Quesadilla Crujiente de Pollo y Aguacate',
+        category: 'Cenas',
+        time: '10 min',
+        laziness: 'Súper fácil',
+        tools: '1 sartén',
+        servings: '1 pers.',
         image: 'https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&w=800&q=80',
-        description: 'Crujientes por fuera y repletas de queso derretido con champiñones salteados al ajillo.',
-        ingredients: ['4 tortillas de trigo grandes', '200g de queso mozzarella o cheddar rallado', '150g de champiñones laminados', '1 diente de ajo', 'Perejil fresco y pimienta'],
-        steps: ['Saltea los champiñones con el ajo picado durante 4 minutos hasta que pierdan el agua.', 'Coloca una tortilla en la sartén, cubre con queso, añade los champiñones y más queso encima.', 'Tapa con otra tortilla y dora 2 minutos por cada lado hasta que el queso se funda.', 'Corta en triángulos y sirve caliente.']
+        description: 'Crujiente por fuera y fundida por dentro. Ideal para aprovechar pollo ya cocinado o tiras de pechuga compradas listas para comer.',
+        ingredients: [
+          '2 tortillas de trigo grandes (de las de fajitas)',
+          '100g de queso rallado mezcla 4 quesos o mozzarella',
+          '100g de tiras de pechuga de pollo asada (de las que vienen ya cocinadas en sobre)',
+          '1/2 aguacate maduro laminado',
+          '2 cucharadas de maíz dulce de lata (opcional)'
+        ],
+        steps: [
+          'Coloca una tortilla de trigo plana sobre una sartén grande a fuego medio-bajo (sin necesidad de echar aceite).',
+          'Reparte la mitad del queso rallado por toda la superficie de la tortilla.',
+          'Coloca encima las tiras de pollo desmenuzadas, el maíz escurrido y las láminas de aguacate.',
+          'Cubre con el resto del queso rallado (esto hará de pegamento) y tapa con la segunda tortilla presionando suavemente con la mano.',
+          'Deja que se dore durante 2 minutos y medio hasta que la base esté tostada y el queso empiece a derretirse.',
+          'Con ayuda de un plato llano (como si fuera una tortilla de patatas), dale la vuelta y tuesta el otro lado 2 minutos más. Corta en 4 triángulos.'
+        ],
+        tip: 'Si tienes tostadora vertical ancha o sandwichera, dóblala por la mitad en media luna y hazla ahí sin vigilarla.'
       },
       {
-        id: '10',
-        title: 'Brownie Intenso de Chocolate y Nueces',
+        id: 'vago_5',
+        title: 'Arroz Tres Delicias en 4 Minutos de Microondas',
+        category: 'Almuerzos',
+        time: '5 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 bol',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+        description: 'El truco definitivo usando vasitos de arroz ya cocido. Sabe igual que el del restaurante chino pero sin encender los fogones.',
+        ingredients: [
+          '1 vasito de arroz basmati o largo ya cocido (de los de 1 minuto al microondas)',
+          '1 huevo grande',
+          '50g de taquitos de jamón cocido (york)',
+          '1 puñado pequeño de guisantes de lata (ya cocidos)',
+          '1 cucharada de salsa de soja y 1 cucharadita de aceite'
+        ],
+        steps: [
+          'En un bol apto para microondas, bate el huevo con una pizca de sal y la cucharadita de aceite.',
+          'Mete el bol con el huevo al microondas durante 45 segundos a máxima potencia hasta que cuaje como una tortilla esponjosa.',
+          'Saca el bol y, con el mismo tenedor, trocea el huevo cuajado en pedacitos pequeños.',
+          'Vuelca encima el vasito de arroz cocido (desmenuzándolo con los dedos para que quede suelto), los taquitos de jamón y los guisantes escurridos.',
+          'Añade la cucharada de salsa de soja, remueve bien todo el conjunto y vuelve a meter el bol al microondas 2 minutos más para que todo esté bien caliente.'
+        ],
+        tip: 'Añade unas gotas de aceite de sésamo o un poco de tortilla francesa cortada en tiras si te sobró de otra comida.'
+      },
+      {
+        id: 'vago_6',
+        title: 'Tostada Suprema de Aguacate, Huevo y Feta',
+        category: 'Desayunos',
+        time: '8 min',
+        laziness: 'Cero esfuerzo',
+        tools: '1 tostadora',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=800&q=80',
+        description: 'Un desayuno o cena ligera de cafetería moderna en menos de diez minutos. Llena muchísimo y tiene grasas saludables y proteínas.',
+        ingredients: [
+          '2 rebanadas gruesas de pan de hogaza o de molde integral',
+          '1 aguacate maduro',
+          '2 huevos cocidos (puedes comprarlos ya cocidos y pelados)',
+          '30g de queso feta desmenuzado',
+          'Unas gotas de limón, sal, pimienta y aceite de oliva'
+        ],
+        steps: [
+          'Pon las dos rebanadas de pan en la tostadora hasta que queden bien crujientes para que aguanten el peso.',
+          'Parte el aguacate por la mitad, saca la pulpa con una cuchara directamente sobre las tostadas y aplástala con un tenedor.',
+          'Echa unas gotas de zumo de limón (para que no se oxide), sal y pimienta negra por encima del aguacate.',
+          'Corta los huevos cocidos en rodajas y repártelos encima de cada tostada.',
+          'Desmenuza el queso feta por encima con los dedos y termina con un hilo fino de aceite de oliva.'
+        ],
+        tip: 'Compra los paquetes de huevos ya cocidos en el supermercado: duran semanas en la nevera y te ahorran 12 minutos de hervir agua.'
+      },
+      {
+        id: 'vago_7',
+        title: 'Mug Cake de Chocolate Fundido en 2 Minutos',
         category: 'Postres',
-        time: '35 min',
-        difficulty: 'Fácil',
-        servings: '8 pers.',
+        time: '3 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 taza',
+        servings: '1 pers.',
         image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
-        description: 'Textura húmeda y densa con intenso sabor a cacao puro y el toque crujiente de las nueces.',
-        ingredients: ['200g de chocolate negro (70%)', '150g de mantequilla', '3 huevos', '180g de azúcar', '80g de harina', '100g de nueces troceadas'],
-        steps: ['Derrite el chocolate junto con la mantequilla al baño maría o en el microondas en tandas cortas.', 'Bate los huevos con el azúcar y añade la mezcla de chocolate templada.', 'Incorpora la harina tamizada y las nueces con movimientos envolventes.', 'Hornea a 180°C durante 22-25 minutos para que quede jugoso por dentro.']
+        description: 'Bizcocho de chocolate tierno con corazón líquido hecho y comido dentro de la misma taza. El remedio definitivo para un antojo dulce nocturno.',
+        ingredients: [
+          '4 cucharadas soperas rasas de harina de trigo normal',
+          '3 cucharadas soperas de azúcar (o edulcorante al gusto)',
+          '2 cucharadas soperas de cacao puro en polvo sin azúcar',
+          '3 cucharadas soperas de leche',
+          '2 cucharadas soperas de aceite suave (girasol u oliva suave)',
+          '1 onza grande de chocolate negro o con leche (para el centro)'
+        ],
+        steps: [
+          'Coge una taza grande de desayuno (de al menos 300ml para que no rebose al subir).',
+          'Echa dentro los ingredientes secos: la harina, el azúcar y el cacao en polvo. Mézclalos bien con un tenedor.',
+          'Añade la leche y el aceite, y remueve con el tenedor hasta obtener una crema espesa y sin grumos (rasca bien el fondo de la taza).',
+          'Clava la onza de chocolate justo en el centro de la masa hasta que quede cubierta.',
+          'Mete la taza en el microondas durante 1 minuto y 15 segundos a 800W. La superficie debe verse hecha pero ligeramente húmeda.',
+          'Deja reposar 1 minuto antes de meter la cuchara para no quemarte con el chocolate fundido del interior.'
+        ],
+        tip: 'No te pases de tiempo en el microondas: 15 segundos de más pueden dejarlo seco. Si tu microondas es muy potente (1000W), ponlo solo 1 minuto.'
+      },
+      {
+        id: 'vago_8',
+        title: 'Ensalada Templada de Garbanzos y Atún',
+        category: '5 Minutos',
+        time: '5 min',
+        laziness: 'Sin cocinar',
+        tools: '1 bol',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+        description: 'Nutritiva, saciante y lista en el tiempo que tardas en abrir dos conservas. No requiere encender absolutamente nada.',
+        ingredients: [
+          '1 bote pequeño de garbanzos cocidos (200g escurridos)',
+          '2 latas de atún en aceite de oliva',
+          '1 tomate maduro cortado en dados',
+          '1/4 de cebolleta picada fina (o cebolla frita crujiente de bote)',
+          'Aceite de oliva virgen extra, vinagre y sal'
+        ],
+        steps: [
+          'Volcar los garbanzos en un colador y enjuagarlos bajo el grifo con agua fría durante 10 segundos hasta que deje de salir espuma.',
+          'Escúrrelos bien y ponlos en un bol amplio.',
+          'Corta el tomate en cuadraditos pequeños y añádelo al bol junto con la cebolleta picada.',
+          'Abre las latas de atún, escúrrelas ligeramente y desmenúzalo por encima.',
+          'Aliña con un buen chorro de aceite de oliva, unas gotas de vinagre y sal. Mezcla suavemente y listo para comer.'
+        ],
+        tip: 'Si te apetece templada en invierno, mete los garbanzos escurridos 1 minuto al microondas antes de añadir el tomate y el atún.'
+      },
+      {
+        id: 'vago_9',
+        title: 'Tortitas de Plátano y Avena (3 Ingredientes)',
+        category: 'Desayunos',
+        time: '10 min',
+        laziness: 'Súper fácil',
+        tools: '1 sartén + vaso',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
+        description: 'Sin azúcar añadido, saludables y tiernas. Solo tienes que aplastar un plátano, mezclar con huevo y avena, y directo a la sartén.',
+        ingredients: [
+          '1 plátano muy maduro (cuantas más manchas marrones tenga, más dulce queda)',
+          '2 huevos medianos',
+          '4 cucharadas soperas colmadas de copos de avena suaves (o harina de avena)',
+          '1 pizca de canela en polvo (opcional)',
+          '1 gota de aceite o mantequilla para engrasar la sartén'
+        ],
+        steps: [
+          'Pela el plátano en un plato hondo y aplástalo con un tenedor hasta hacerlo puré.',
+          'Añade los 2 huevos al plato y bate bien junto con el plátano.',
+          'Incorpora las 4 cucharadas de avena y la canela, mezcla bien y deja reposar la masa 2 minutos para que la avena se hidrate y espese.',
+          'Calienta una sartén antiadherente a fuego medio con una gotita de aceite repartida con papel de cocina.',
+          'Vierte cucharadas de masa formando tortitas pequeñas (así son mucho más fáciles de voltear sin que se rompan).',
+          'Cocina 1 minuto y medio hasta que salgan burbujitas en la superficie, dales la vuelta con una espátula y dora 1 minuto más.'
+        ],
+        tip: 'Sírvelas con un par de onzas de chocolate negro por encima mientras aún están calientes para que se derrita solo.'
+      },
+      {
+        id: 'vago_10',
+        title: 'Tarta de Queso Rápida en Vaso (Sin Horno)',
+        category: 'Postres',
+        time: '6 min',
+        laziness: 'Sin cocinar',
+        tools: '1 vaso',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80',
+        description: 'Todo el sabor de una cheesecake cremosa montada por capas en un vaso en 5 minutos, sin gelatina, sin horno y sin esperas.',
+        ingredients: [
+          '3 galletas tipo María, Digestive o Lotus',
+          '100g de queso crema frío (tipo Philadelphia)',
+          '2 cucharadas soperas de yogur griego natural (o nata montada de spray)',
+          '1 cucharada sopera de azúcar glas o miel',
+          '2 cucharadas de mermelada de fresa o frutos rojos'
+        ],
+        steps: [
+          'Mete las galletas dentro de una bolsita o envuélvelas en papel de cocina y aplástalas con un vaso o con la mano hasta hacerlas migas.',
+          'Echa las migas de galleta en el fondo de un vaso ancho y presiónalas ligeramente con una cuchara para hacer la base.',
+          'En un bol pequeño, mezcla el queso crema con el yogur griego y la miel (o azúcar) removiendo con una cuchara durante 30 segundos hasta que quede una crema lisa.',
+          'Vierte la crema de queso encima de la base de galleta en el vaso.',
+          'Corona con las dos cucharadas de mermelada por encima y cómela al momento (o déjala 15 minutos en la nevera para que tome más cuerpo).'
+        ],
+        tip: 'Si usas galletas Lotus caramelizadas y crema de cacao o dulce de leche por encima, queda a nivel de pastelería.'
       }
     ];
 
-    let recipes = JSON.parse(localStorage.getItem('saborapp_recipes')) || DEFAULT_RECIPES;
-    let favorites = JSON.parse(localStorage.getItem('saborapp_favs')) || ['1', '5'];
+    let recipes = JSON.parse(localStorage.getItem('vagos_recipes_v1')) || DEFAULT_RECIPES;
+    let favorites = JSON.parse(localStorage.getItem('vagos_favs_v1')) || ['vago_1', 'vago_2'];
+    let geminiApiKey = localStorage.getItem('vagos_gemini_key') || '';
     let currentCategory = 'Todas';
     let showOnlyFavs = false;
     let currentDetailId = null;
     let uploadedImageBase64 = '';
 
     function saveToStorage() {
-      localStorage.setItem('saborapp_recipes', JSON.stringify(recipes));
-      localStorage.setItem('saborapp_favs', JSON.stringify(favorites));
+      localStorage.setItem('vagos_recipes_v1', JSON.stringify(recipes));
+      localStorage.setItem('vagos_favs_v1', JSON.stringify(favorites));
     }
 
     function renderRecipes() {
@@ -342,16 +617,17 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
         const matchesFav = !showOnlyFavs || favorites.includes(r.id);
         const matchesQuery = !query || 
           r.title.toLowerCase().includes(query) || 
+          r.description.toLowerCase().includes(query) ||
           r.ingredients.some(i => i.toLowerCase().includes(query));
         return matchesCat && matchesFav && matchesQuery;
       });
 
       if (filtered.length === 0) {
         feed.innerHTML = `
-          <div class="text-center py-16 px-4">
-            <p class="text-4xl mb-3">🍽️</p>
-            <h3 class="text-base font-bold text-gray-800">No hay recetas aquí todavía</h3>
-            <p class="text-xs text-gray-500 mt-1">Prueba cambiando el filtro o pulsa el botón + para añadir una nueva.</p>
+          <div class="text-center py-16 px-5 bg-white rounded-3xl border border-stone-200/70">
+            <p class="text-4xl mb-3">🦥</p>
+            <h3 class="text-base font-extrabold text-stone-800">Nada por aquí con esos filtros</h3>
+            <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">Prueba buscando otro ingrediente o pulsa el botón <strong>+ Nueva / IA</strong> para que te invente una receta con lo que tengas.</p>
           </div>`;
         return;
       }
@@ -359,34 +635,38 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
       feed.innerHTML = filtered.map(recipe => {
         const isFav = favorites.includes(recipe.id);
         return `
-          <article onclick="openDetailModal('${recipe.id}')" class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 active:scale-[0.98] transition cursor-pointer">
-            <div class="relative h-56 w-full bg-gray-100">
+          <article onclick="openDetailModal('${recipe.id}')" class="bg-white rounded-3xl overflow-hidden shadow-xs border border-stone-200/75 active:scale-[0.985] transition cursor-pointer">
+            <div class="relative h-56 w-full bg-stone-200">
               <img src="${recipe.image}" alt="${recipe.title}" loading="lazy" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/10 to-transparent"></div>
               
-              <span class="absolute top-3.5 left-3.5 bg-white/90 backdrop-blur-md text-gray-800 text-[11px] font-bold px-3 py-1 rounded-full">
-                ${recipe.category}
-              </span>
+              <div class="absolute top-3.5 left-3.5 flex gap-1.5">
+                <span class="bg-white/95 backdrop-blur-md text-stone-900 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-2xs">
+                  ${recipe.category}
+                </span>
+                ${recipe.isCustom ? '<span class="bg-amber-400 text-stone-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-2xs">Tuya</span>' : ''}
+              </div>
 
-              <button onclick="toggleFavorite(event, '${recipe.id}')" class="absolute top-3 right-3 p-2.5 rounded-full bg-white/90 backdrop-blur-md shadow-sm transition">
-                <svg class="w-5 h-5 ${isFav ? 'text-red-500 fill-red-500' : 'text-gray-600'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <button onclick="toggleFavorite(event, '${recipe.id}')" class="absolute top-3 right-3 p-2.5 rounded-full bg-white/95 backdrop-blur-md shadow-xs transition">
+                <svg class="w-5 h-5 ${isFav ? 'text-rose-500 fill-rose-500' : 'text-stone-600'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                 </svg>
               </button>
 
               <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
-                <span class="text-xs font-semibold flex items-center gap-1">
-                  ⏱️ ${recipe.time}
-                </span>
-                <span class="text-xs font-semibold bg-black/40 backdrop-blur-xs px-2.5 py-0.5 rounded-full">
-                  ${recipe.difficulty || 'Fácil'}
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold bg-black/45 backdrop-blur-xs px-2.5 py-1 rounded-full">⏱️ ${recipe.time}</span>
+                  <span class="text-xs font-bold bg-black/45 backdrop-blur-xs px-2.5 py-1 rounded-full">🍳 ${recipe.tools || '1 sartén'}</span>
+                </div>
+                <span class="text-[11px] font-extrabold bg-amber-500 text-stone-950 px-2.5 py-1 rounded-full">
+                  ${recipe.laziness || 'Fácil'}
                 </span>
               </div>
             </div>
 
             <div class="p-4">
-              <h2 class="text-lg font-extrabold text-gray-900 leading-snug">${recipe.title}</h2>
-              <p class="text-xs text-gray-500 mt-1 line-clamp-2">${recipe.description}</p>
+              <h2 class="text-lg font-extrabold text-stone-900 leading-snug">${recipe.title}</h2>
+              <p class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">${recipe.description}</p>
             </div>
           </article>
         `;
@@ -399,9 +679,9 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
       updateFavHeaderUI();
       document.querySelectorAll('.cat-btn').forEach(btn => {
         if (btn.textContent === cat) {
-          btn.className = 'cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900 text-white whitespace-nowrap transition';
+          btn.className = 'cat-btn active px-4 py-1.5 rounded-full text-xs font-bold bg-stone-900 text-white whitespace-nowrap transition';
         } else {
-          btn.className = 'cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 whitespace-nowrap transition';
+          btn.className = 'cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition';
         }
       });
       renderRecipes();
@@ -427,9 +707,9 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
     function updateFavHeaderUI() {
       const icon = document.getElementById('favHeaderIcon');
       if (showOnlyFavs) {
-        icon.classList.add('text-red-500', 'fill-red-500');
+        icon.classList.add('text-rose-500', 'fill-rose-500');
       } else {
-        icon.classList.remove('text-red-500', 'fill-red-500');
+        icon.classList.remove('text-rose-500', 'fill-rose-500');
       }
     }
 
@@ -446,13 +726,22 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
 
       document.getElementById('detailImg').src = recipe.image;
       document.getElementById('detailCat').textContent = recipe.category;
+      document.getElementById('detailLaziness').textContent = recipe.laziness || 'Fácil';
       document.getElementById('detailTitle').textContent = recipe.title;
       document.getElementById('detailTime').textContent = recipe.time;
-      document.getElementById('detailDiff').textContent = recipe.difficulty || 'Fácil';
-      document.getElementById('detailServings').textContent = recipe.servings || '2 pers.';
+      document.getElementById('detailTools').textContent = recipe.tools || '1 sartén';
+      document.getElementById('detailServings').textContent = recipe.servings || '1-2 pers.';
       document.getElementById('detailDesc').textContent = recipe.description;
+      document.getElementById('ingCounter').textContent = `${recipe.ingredients.length} cosas`;
 
-      // Mostrar botón borrar si fue creada por el usuario
+      const tipBox = document.getElementById('detailTipBox');
+      if (recipe.tip) {
+        document.getElementById('detailTip').textContent = recipe.tip;
+        tipBox.classList.remove('hidden');
+      } else {
+        tipBox.classList.add('hidden');
+      }
+
       const delBtn = document.getElementById('deleteRecipeBtn');
       if (recipe.isCustom) {
         delBtn.classList.remove('hidden');
@@ -461,23 +750,43 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
       }
 
       document.getElementById('detailIngredients').innerHTML = recipe.ingredients.map(ing => `
-        <li onclick="this.classList.toggle('line-through'); this.classList.toggle('opacity-40')" 
-            class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl text-sm text-gray-800 cursor-pointer transition select-none">
-          <span class="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
-          <span>${ing}</span>
+        <li onclick="toggleCheckItem(this)" 
+            class="flex items-start gap-3 p-3.5 bg-white border border-stone-200/80 rounded-2xl text-sm text-stone-800 cursor-pointer transition select-none">
+          <span class="check-box w-5 h-5 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-white text-xs font-bold"></span>
+          <span class="leading-snug">${ing}</span>
         </li>
       `).join('');
 
       document.getElementById('detailSteps').innerHTML = recipe.steps.map((step, idx) => `
-        <li class="flex gap-3.5">
-          <span class="w-7 h-7 rounded-full bg-orange-100 text-orange-600 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+        <li onclick="toggleStepDone(this)" class="flex gap-3.5 p-4 bg-white border border-stone-200/80 rounded-2xl cursor-pointer transition select-none">
+          <span class="step-badge w-7 h-7 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
             ${idx + 1}
           </span>
-          <p class="text-sm text-gray-700 leading-relaxed">${step}</p>
+          <p class="text-sm text-stone-700 leading-relaxed">${step}</p>
         </li>
       `).join('');
 
       document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function toggleCheckItem(el) {
+      el.classList.toggle('opacity-45');
+      el.querySelector('span:last-child').classList.toggle('line-through');
+      const box = el.querySelector('.check-box');
+      if (box.textContent === '✓') {
+        box.textContent = '';
+        box.classList.remove('bg-amber-500', 'border-amber-500');
+      } else {
+        box.textContent = '✓';
+        box.classList.add('bg-amber-500', 'border-amber-500');
+      }
+    }
+
+    function toggleStepDone(el) {
+      el.classList.toggle('opacity-45');
+      const badge = el.querySelector('.step-badge');
+      badge.classList.toggle('bg-emerald-500');
+      badge.classList.toggle('text-white');
     }
 
     function closeDetailModal() {
@@ -492,10 +801,22 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
       renderRecipes();
     }
 
+    // Gestión de Creación y Pestañas IA / Manual
     function openCreateModal() {
       uploadedImageBase64 = '';
       document.getElementById('photoPreview').classList.add('hidden');
       document.getElementById('recipeForm').reset();
+      document.getElementById('aiSuccessBanner').classList.add('hidden');
+      document.getElementById('aiErrorMsg').classList.add('hidden');
+      
+      // Mostrar caja rápida de API key si aún no está guardada
+      if (!geminiApiKey) {
+        document.getElementById('aiKeyInlineBox').classList.remove('hidden');
+      } else {
+        document.getElementById('aiKeyInlineBox').classList.add('hidden');
+      }
+
+      switchCreateTab('ai');
       document.getElementById('createModal').classList.remove('hidden');
     }
 
@@ -503,6 +824,143 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
       document.getElementById('createModal').classList.add('hidden');
     }
 
+    function switchCreateTab(tab) {
+      const aiPanel = document.getElementById('aiPanel');
+      const manualForm = document.getElementById('recipeForm');
+      const tabAiBtn = document.getElementById('tabAiBtn');
+      const tabManualBtn = document.getElementById('tabManualBtn');
+
+      if (tab === 'ai') {
+        aiPanel.classList.remove('hidden');
+        manualForm.classList.add('hidden');
+        tabAiBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-white text-stone-900 shadow-2xs transition flex items-center justify-center gap-1.5';
+        tabManualBtn.className = 'py-2.5 rounded-xl text-xs font-bold text-stone-600 transition flex items-center justify-center gap-1.5';
+      } else {
+        aiPanel.classList.add('hidden');
+        manualForm.classList.remove('hidden');
+        tabManualBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-white text-stone-900 shadow-2xs transition flex items-center justify-center gap-1.5';
+        tabAiBtn.className = 'py-2.5 rounded-xl text-xs font-bold text-stone-600 transition flex items-center justify-center gap-1.5';
+      }
+    }
+
+    function fillAiPrompt(text) {
+      document.getElementById('aiPromptInput').value = text;
+    }
+
+    async function generateRecipeWithAI() {
+      const promptText = document.getElementById('aiPromptInput').value.trim();
+      const inlineKey = document.getElementById('inlineApiKeyInput').value.trim();
+      const errBox = document.getElementById('aiErrorMsg');
+      const btn = document.getElementById('generateAiBtn');
+
+      errBox.classList.add('hidden');
+
+      if (inlineKey) {
+        geminiApiKey = inlineKey;
+        localStorage.setItem('vagos_gemini_key', geminiApiKey);
+        document.getElementById('aiKeyInlineBox').classList.add('hidden');
+      }
+
+      if (!geminiApiKey) {
+        document.getElementById('aiKeyInlineBox').classList.remove('hidden');
+        errBox.textContent = 'Pega tu API Key gratuita de Google AI Studio arriba para activar la IA.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!promptText) {
+        errBox.textContent = 'Escribe primero qué ingredientes tienes o qué plato te apetece.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Cocinando receta con IA...</span>';
+
+      const systemInstruction = `Eres un chef experto en "Recetas para Vagos": platos deliciosos, rápidos, manchando lo mínimo posible, pero explicados con todo lujo de detalles, cantidades exactas y tiempos claros para que nadie se pierda.
+Responde ÚNICAMENTE con un objeto JSON válido (sin bloques markdown \`\`\`json) con exactamente esta estructura:
+{
+  "title": "Nombre atractivo del plato",
+  "category": "Una de estas: 5 Minutos, Desayunos, Almuerzos, Cenas, Postres",
+  "time": "ej. 12 min",
+  "laziness": "ej. Pereza Máxima o Cero esfuerzo",
+  "tools": "ej. 1 sartén o 1 bol",
+  "description": "Resumen apetitoso de 2 líneas",
+  "ingredients": ["ingrediente 1 con cantidad exacta", "ingrediente 2..."],
+  "steps": ["Paso 1 muy claro y detallado con tiempos...", "Paso 2..."],
+  "tip": "Un consejo práctico para ahorrar tiempo o no fregar"
+}`;
+
+      try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{ text: `${systemInstruction}\n\nPetición del usuario: ${promptText}` }]
+            }],
+            generationConfig: {
+              temperature: 0.7,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error?.message || 'Error al conectar con Gemini. Revisa tu API Key.');
+        }
+
+        const rawText = data.candidates[0].content.parts[0].text;
+        const recipeData = JSON.parse(rawText);
+
+        // Rellenar el formulario para revisar y guardar
+        document.getElementById('newTitle').value = recipeData.title || '';
+        document.getElementById('newCategory').value = ['5 Minutos', 'Desayunos', 'Almuerzos', 'Cenas', 'Postres'].includes(recipeData.category) ? recipeData.category : '5 Minutos';
+        document.getElementById('newTime').value = recipeData.time || '15 min';
+        document.getElementById('newLaziness').value = recipeData.laziness || 'Cero esfuerzo';
+        document.getElementById('newTools').value = recipeData.tools || '1 sartén';
+        document.getElementById('newDesc').value = recipeData.description || '';
+        document.getElementById('newIngredients').value = (recipeData.ingredients || []).join('\n');
+        document.getElementById('newSteps').value = (recipeData.steps || []).join('\n');
+        document.getElementById('newTip').value = recipeData.tip || '';
+
+        document.getElementById('aiSuccessBanner').classList.remove('hidden');
+        switchCreateTab('manual');
+
+      } catch (err) {
+        errBox.textContent = 'No se pudo generar: ' + err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✨ Generar Receta Detallada</span>';
+      }
+    }
+
+    // Ajustes API Key
+    function openSettingsModal() {
+      document.getElementById('settingsApiKeyInput').value = geminiApiKey;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveSettingsApiKey() {
+      geminiApiKey = document.getElementById('settingsApiKeyInput').value.trim();
+      localStorage.setItem('vagos_gemini_key', geminiApiKey);
+      closeSettingsModal();
+    }
+
+    function clearSettingsApiKey() {
+      geminiApiKey = '';
+      localStorage.removeItem('vagos_gemini_key');
+      document.getElementById('settingsApiKeyInput').value = '';
+      closeSettingsModal();
+    }
+
+    // Imagen y Guardado
     function handleImageUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -531,22 +989,27 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
       e.preventDefault();
       const title = document.getElementById('newTitle').value.trim();
       const category = document.getElementById('newCategory').value;
-      const time = document.getElementById('newTime').value.trim() || '20 min';
-      const description = document.getElementById('newDesc').value.trim() || 'Receta casera añadida a mi colección.';
+      const time = document.getElementById('newTime').value.trim() || '15 min';
+      const laziness = document.getElementById('newLaziness').value.trim() || 'Cero esfuerzo';
+      const tools = document.getElementById('newTools').value.trim() || '1 sartén';
+      const description = document.getElementById('newDesc').value.trim() || 'Receta rápida y sin complicaciones.';
       const ingredients = document.getElementById('newIngredients').value.split('\n').map(s => s.trim()).filter(Boolean);
       const steps = document.getElementById('newSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const tip = document.getElementById('newTip').value.trim();
 
       const newRecipe = {
         id: 'custom_' + Date.now(),
         title,
         category,
         time,
-        difficulty: 'Casera',
-        servings: '2 pers.',
-        image: uploadedImageBase64 || 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=800&q=80',
+        laziness,
+        tools,
+        servings: '1-2 pers.',
+        image: uploadedImageBase64 || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
         description,
         ingredients,
         steps,
+        tip,
         isCustom: true
       };
 
@@ -556,7 +1019,6 @@ Batir los huevos, mezclar y cuajar en la sartén." class="w-full bg-gray-50 bord
       renderRecipes();
     }
 
-    // Inicializar
     renderRecipes();
   </script>
 </body>
