@@ -63,9 +63,9 @@
         <div id="categoryBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <button onclick="setCategory('Todas')" class="cat-btn active px-4 py-1.5 rounded-full text-xs font-bold bg-stone-900 text-white whitespace-nowrap transition">Todas</button>
           <button onclick="setCategory('Desayunos')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Desayunos</button>
-          <button onclick="setCategory('Almuerzos')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Almuerzos</button>
+          <button onclick="setCategory('Comidas')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Comidas</button>
+          <button onclick="setCategory('Meriendas')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Meriendas</button>
           <button onclick="setCategory('Cenas')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Cenas</button>
-          <button onclick="setCategory('5 Minutos')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">5 Minutos</button>
           <button onclick="setCategory('Postres')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 whitespace-nowrap transition">Postres</button>
         </div>
       </div>
@@ -180,7 +180,7 @@
       <div class="bg-[#faf9f6] w-full max-w-md h-[94vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar relative animate-sheet">
         
         <div class="relative h-72 w-full bg-stone-200">
-          <img id="detailImg" src="" alt="" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'" class="w-full h-full object-cover" />
+          <img id="detailImg" src="" alt="" onerror="handleImgError(this, document.getElementById('detailTitle')?.textContent || 'food')" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/25 to-stone-950/30"></div>
           
           <button onclick="closeDetailModal()" class="absolute top-4 left-4 bg-white/95 backdrop-blur-md p-2.5 rounded-full text-stone-800 shadow-md active:scale-95 transition">
@@ -277,15 +277,15 @@
         <div id="aiPanel" class="space-y-4">
           <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 p-4 rounded-2xl">
             <h3 class="text-sm font-extrabold text-stone-900 mb-1">Dime qué tienes y te invento la receta</h3>
-            <p class="text-xs text-stone-600 leading-relaxed mb-3">Escribe los ingredientes que te sobran o lo que te apetece comer. La IA redactará los pasos detallados y generará la foto del plato con tu misma IA de Google.</p>
+            <p class="text-xs text-stone-600 leading-relaxed mb-3">Escribe los ingredientes que te sobran o lo que te apetece comer (desayuno, comida, merienda rápida o cena). La IA redactará los pasos detallados y generará la foto real del plato.</p>
             
             <textarea id="aiPromptInput" rows="3" placeholder="Ej: Tengo dos huevos, un bote de garbanzos cocidos, tomate frito y queso rallado. Algo rápido..."
               class="w-full bg-white border border-amber-200 rounded-xl p-3 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
 
             <div class="flex flex-wrap gap-1.5 mt-2.5">
-              <button type="button" onclick="fillAiPrompt('Cena rápida en 10 minutos con pechuga de pollo y arroz ya cocido')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍗 Pollo y arroz</button>
-              <button type="button" onclick="fillAiPrompt('Postre dulce en taza al microondas en 3 minutos con chocolate')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍫 Postre microondas</button>
-              <button type="button" onclick="fillAiPrompt('Algo con pasta, atún de lata y lo típico de despensa')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍝 Pasta y atún</button>
+              <button type="button" onclick="fillAiPrompt('Comida rápida en 10 minutos con pechuga de pollo y arroz ya cocido')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍗 Comida pollo y arroz</button>
+              <button type="button" onclick="fillAiPrompt('Merienda súper sencilla y rápida en 3 minutos con pan de molde, plátano y crema de cacao')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🥪 Merienda rápida 3 min</button>
+              <button type="button" onclick="fillAiPrompt('Cena fácil con pasta, atún de lata y lo típico de despensa')" class="text-[11px] bg-white/90 hover:bg-white text-stone-700 border border-amber-200/80 px-2.5 py-1 rounded-full transition">🍝 Cena pasta y atún</button>
             </div>
           </div>
 
@@ -309,7 +309,7 @@
         <!-- PANEL MANUAL / EDICIÓN -->
         <form id="recipeForm" onsubmit="saveNewRecipe(event)" class="hidden space-y-4 pb-10">
           <div id="aiSuccessBanner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold p-3 rounded-xl">
-            ✅ ¡Receta lista! Revisa los detalles o regenera la foto si quieres y pulsa Guardar.
+            ✅ ¡Receta lista! Revisa los detalles o pulsa "Regenerar foto con IA" para probar otro encuadre y pulsa Guardar.
           </div>
 
           <div>
@@ -321,9 +321,9 @@
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1">Categoría</label>
               <select id="newCategory" class="w-full bg-white border border-stone-200 rounded-xl px-3 py-2.5 text-sm">
-                <option value="5 Minutos">5 Minutos</option>
-                <option value="Almuerzos">Almuerzos</option>
+                <option value="Comidas">Comidas</option>
                 <option value="Cenas">Cenas</option>
+                <option value="Meriendas">Meriendas (Rápido)</option>
                 <option value="Desayunos">Desayunos</option>
                 <option value="Postres">Postres</option>
               </select>
@@ -353,7 +353,13 @@
               </button>
             </div>
             <p id="photoGenErrorMsg" class="hidden mb-2 text-[11px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-xl break-words"></p>
-            <img id="photoPreview" class="hidden mb-2 h-44 w-full object-cover rounded-2xl border border-stone-200 bg-stone-100" />
+            <div class="relative mb-2">
+              <img id="photoPreview" class="hidden h-44 w-full object-cover rounded-2xl border border-stone-200 bg-stone-100" />
+              <div id="photoLoadingOverlay" class="hidden absolute inset-0 bg-stone-900/60 backdrop-blur-xs rounded-2xl flex flex-col items-center justify-center text-white text-xs font-bold gap-2">
+                <div class="w-6 h-6 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
+                <span id="photoLoadingText">Creando foto realista del plato...</span>
+              </div>
+            </div>
             <div class="grid grid-cols-2 gap-2">
               <label class="cursor-pointer bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
                 <span>📸 Hacer foto</span>
@@ -429,10 +435,11 @@
     const FALLBACK_DISH_IMG = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80';
 
     const DEFAULT_RECIPES = [
+      // ================= COMIDAS =================
       {
         id: 'vago_1',
         title: 'Huevos Rotos Express con Patatas de Bolsa',
-        category: '5 Minutos',
+        category: 'Comidas',
         time: '7 min',
         laziness: 'Pereza Máxima',
         tools: '1 sartén',
@@ -459,7 +466,7 @@
       {
         id: 'vago_2',
         title: 'Pasta Cremosa en Una Sola Olla (Sin Escurrir)',
-        category: 'Almuerzos',
+        category: 'Comidas',
         time: '15 min',
         laziness: 'Cero esfuerzo',
         tools: '1 olla',
@@ -483,6 +490,354 @@
         ],
         tip: 'Respeta la proporción de líquido (aproximadamente el doble de volumen que de pasta). Si ves que se seca antes de estar blanda, añade un chorrito de agua caliente.'
       },
+      {
+        id: 'vago_5',
+        title: 'Arroz Tres Delicias en 4 Minutos de Microondas',
+        category: 'Comidas',
+        time: '5 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 bol',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+        description: 'El truco definitivo usando vasitos de arroz ya cocido. Sabe igual que el del restaurante chino pero sin encender los fogones.',
+        ingredients: [
+          '1 vasito de arroz cocido',
+          '1 huevo grande',
+          '50g de taquitos de jamón cocido',
+          '50g de guisantes de lata',
+          '1 cucharada de salsa de soja',
+          '1 cucharadita de aceite de oliva'
+        ],
+        steps: [
+          'En un bol apto para microondas, bate el huevo con una pizca de sal y la cucharadita de aceite.',
+          'Mete el bol con el huevo al microondas durante 45 segundos a máxima potencia hasta que cuaje como una tortilla esponjosa.',
+          'Saca el bol y, con el mismo tenedor, trocea el huevo cuajado en pedacitos pequeños.',
+          'Vuelca encima el vasito de arroz cocido desmenuzado, los taquitos de jamón y los guisantes escurridos.',
+          'Añade la cucharada de salsa de soja, remueve bien todo y vuelve a meter el bol al microondas 2 minutos más.'
+        ],
+        tip: 'Añade unas gotas de aceite de sésamo o un poco de tortilla francesa cortada en tiras si te sobró de otra comida.'
+      },
+      {
+        id: 'vago_8',
+        title: 'Ensalada Templada de Garbanzos y Atún',
+        category: 'Comidas',
+        time: '5 min',
+        laziness: 'Sin cocinar',
+        tools: '1 bol',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+        description: 'Nutritiva, saciante y lista en el tiempo que tardas en abrir dos conservas. No requiere encender absolutamente nada.',
+        ingredients: [
+          '200g de garbanzos cocidos',
+          '2 latas de atún en aceite de oliva',
+          '1 tomate maduro',
+          '1/4 de cebolleta',
+          '2 cucharadas de aceite de oliva'
+        ],
+        steps: [
+          'Vuelca los garbanzos en un colador y enjuágalos bajo el grifo con agua fría durante 10 segundos hasta que deje de salir espuma.',
+          'Escúrrelos bien y ponlos en un bol amplio.',
+          'Corta el tomate en cuadraditos pequeños y añádelo al bol junto con la cebolleta picada.',
+          'Abre las latas de atún, escúrrelas ligeramente y desmenúzalo por encima.',
+          'Aliña con aceite de oliva, unas gotas de vinagre y sal. Mezcla suavemente y listo para comer.'
+        ],
+        tip: 'Si te apetece templada en invierno, mete los garbanzos escurridos 1 minuto al microondas antes de añadir el tomate y el atún.'
+      },
+      {
+        id: 'vago_16',
+        title: 'Gnocchi Salteados con Pesto y Cherrys en 6 Minutos',
+        category: 'Comidas',
+        time: '6 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 sartén',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80',
+        description: 'Los ñoquis frescos no hace falta ni cocerlos en agua: directos a la sartén quedan crujientes por fuera y tiernos por dentro.',
+        ingredients: [
+          '300g de gnocchi frescos de patata',
+          '2 cucharadas de salsa pesto',
+          '100g de tomates cherry',
+          '30g de queso parmesano rallado',
+          '1 cucharada de aceite de oliva'
+        ],
+        steps: [
+          'Calienta la cucharada de aceite en una sartén amplia a fuego medio-alto.',
+          'Echa los gnocchi directamente del paquete junto con los tomates cherry enteros.',
+          'Saltea removiendo durante 5 minutos hasta que los gnocchi estén doraditos y los tomates empiecen a abrirse.',
+          'Apaga el fuego, añade las 2 cucharadas de pesto, mezcla bien y sirve con parmesano por encima.'
+        ],
+        tip: 'Si quieres añadir proteína sin esfuerzo, tira unas bolitas de mozzarella fresca al apagar el fuego.'
+      },
+      {
+        id: 'vago_17',
+        title: 'Arroz Frito con Pollo y Salsa Teriyaki Express',
+        category: 'Comidas',
+        time: '9 min',
+        laziness: 'Cero esfuerzo',
+        tools: '1 sartén',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+        description: 'Plato único completo usando vasito de arroz y tiras de pollo ya cocinadas. Sabor de restaurante asiático en un periquete.',
+        ingredients: [
+          '1 vasito de arroz basmati o largo cocido',
+          '120g de tiras de pollo asado',
+          '1 huevo',
+          '2 cucharadas de salsa teriyaki o soja',
+          '1 cucharada de aceite de oliva'
+        ],
+        steps: [
+          'Calienta el aceite en una sartén a fuego alto y saltea las tiras de pollo 2 minutos.',
+          'Aparta el pollo a un lado de la sartén, casca el huevo en el hueco libre y revuélvelo 40 segundos hasta que cuaje.',
+          'Vuelca el vasito de arroz cocido y desmenúzalo con la espátula mezclándolo todo.',
+          'Vierte la salsa teriyaki, saltea 2 minutos más a fuego vivo y sirve caliente.'
+        ],
+        tip: 'Unas semillas de sésamo o cebolleta picada por encima le dan el toque final.'
+      },
+      {
+        id: 'vago_18',
+        title: 'Lentejas Express con Chorizo y Tomate',
+        category: 'Comidas',
+        time: '10 min',
+        laziness: 'Cero esfuerzo',
+        tools: '1 olla',
+        servings: '2 pers.',
+        image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+        description: 'Platos de cuchara caseros sin remojar ni esperar una hora: usando lentejas ya cocidas quedan espectaculares en 10 minutos.',
+        ingredients: [
+          '1 bote grande de lentejas cocidas (400g)',
+          '60g de chorizo en rodajas',
+          '3 cucharadas de tomate frito',
+          '250ml de caldo de verduras o agua',
+          '1/2 cucharadita de pimentón dulce'
+        ],
+        steps: [
+          'Dora las rodajas de chorizo en una olla pequeña a fuego medio durante 2 minutos para que suelten su sabor.',
+          'Añade el tomate frito y el pimentón, remueve 15 segundos para que no se queme.',
+          'Vuelca el bote de lentejas y el caldo caliente.',
+          'Deja hervir suave durante 6 minutos para que se integren todos los sabores y sirve.'
+        ],
+        tip: 'Añade un puñado de espinacas frescas en el último minuto para sumar verdura sin picar nada.'
+      },
+      {
+        id: 'vago_19',
+        title: 'Pechuga de Pollo Jugosa a la Crema de Mostaza',
+        category: 'Comidas',
+        time: '12 min',
+        laziness: 'Súper fácil',
+        tools: '1 sartén',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+        description: 'Filetes de pollo que nunca quedan secos gracias a una salsa cremosa hecha en la misma sartén en 2 minutos.',
+        ingredients: [
+          '2 filetes de pechuga de pollo',
+          '100ml de nata líquida para cocinar',
+          '1 cucharada de mostaza suave o antigua',
+          '1 cucharada de aceite de oliva',
+          'Sal y pimienta negra'
+        ],
+        steps: [
+          'Salpimenta los filetes de pollo y dóralos en una sartén con aceite a fuego medio-alto 3 minutos por cada lado.',
+          'Baja el fuego al mínimo y vierte directamente la nata líquida y la cucharada de mostaza en la sartén.',
+          'Remueve bien para mezclar la salsa con los jugos del pollo y deja hacer chup-chup 2 minutos hasta que espese.',
+          'Sirve el pollo bañado con la salsa.'
+        ],
+        tip: 'Acompaña con un vasito de arroz blanco o patatas de bolsa y tienes menú completo.'
+      },
+      {
+        id: 'vago_20',
+        title: 'Cuscús Express Mediterráneo con Pollo y Pasas',
+        category: 'Comidas',
+        time: '7 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 bol + hervidor',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80',
+        description: 'El cuscús no se cuece: solo se hidrata 5 minutos con agua caliente tapado con un plato. Limpio, rápido y completísimo.',
+        ingredients: [
+          '100g de cuscús precocido',
+          '100ml de caldo caliente o agua con sal',
+          '100g de tiras de pollo cocinado',
+          '1 puñado de pasas y nueces',
+          '1 cucharada de aceite de oliva'
+        ],
+        steps: [
+          'Pon el cuscús seco en un bol, añade una pizca de sal y la cucharada de aceite.',
+          'Vierte el mismo volumen de agua o caldo hirviendo encima, tapa el bol con un plato y deja reposar 5 minutos exactos.',
+          'Destapa, ahueca los granos con un tenedor y mezcla con las tiras de pollo, las pasas y las nueces.',
+          'Listo para comer templado o frío.'
+        ],
+        tip: 'Un chorrito de zumo de limón y un poco de comino lo dejan digno de restaurante.'
+      },
+      {
+        id: 'vago_21',
+        title: 'Macarrones Gratinados al Microondas en 5 Minutos',
+        category: 'Comidas',
+        time: '5 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 plato hondo',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?auto=format&fit=crop&w=800&q=80',
+        description: 'Usando pasta ya cocida de bolsa (de las que vienen listas para calentar), tienes macarrones con tomate, atún y queso fundido sin encender el horno.',
+        ingredients: [
+          '1 bolsa individual de pasta cocida (200g)',
+          '4 cucharadas de tomate frito',
+          '1 lata de atún escurrida',
+          '50g de queso rallado para fundir',
+          '1 pizca de orégano'
+        ],
+        steps: [
+          'Vuelca la pasta cocida en un plato hondo apto para microondas.',
+          'Mezcla bien con el tomate frito y el atún desmenuzado.',
+          'Cubre toda la superficie con el queso rallado y espolvorea orégano.',
+          'Calienta en el microondas durante 2 minutos y medio hasta que el queso burbujee fundido.'
+        ],
+        tip: 'Si tienes freidora de aire, mételo ahí 4 minutos a 190°C en un molde apto y el queso quedará dorado y gratinado de verdad.'
+      },
+      {
+        id: 'vago_22',
+        title: 'Albóndigas de Bote Glaseadas con Patatas Paja',
+        category: 'Comidas',
+        time: '6 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 sartén',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80',
+        description: 'Truco para convertir unas albóndigas en conserva normales en un plato sabroso y casero en cuestión de minutos.',
+        ingredients: [
+          '1 lata de albóndigas en salsa',
+          '1 cucharada de salsa de soja o barbacoa',
+          '1/2 bolsa de patatas paja',
+          '1 pizca de pimienta negra'
+        ],
+        steps: [
+          'Vuelca las albóndigas con su salsa en una sartén pequeña a fuego medio.',
+          'Añade la cucharada de salsa de soja (o barbacoa) para potenciar el sabor y reducir la salsa.',
+          'Deja hervir 4 minutos removiendo suavemente hasta que la salsa espese brillante.',
+          'Sirve en el plato acompañadas al lado con las patatas paja crujientes.'
+        ],
+        tip: 'Un huevo frito encima de las patatas paja convierte esto en un festín total.'
+      },
+      {
+        id: 'vago_23',
+        title: 'Fajitas Express de Pollo y Pimientos Tricolor',
+        category: 'Comidas',
+        time: '11 min',
+        laziness: 'Súper fácil',
+        tools: '1 sartén',
+        servings: '2 pers.',
+        image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+        description: 'Salteado rápido en una sola sartén con tiras de carne y tiras de pimiento ya cortadas (frescas o congeladas).',
+        ingredients: [
+          '250g de tiras de pechuga de pollo',
+          '150g de tiras de pimiento tricolor',
+          '4 tortillas de trigo',
+          '1 sobre de sazonador para fajitas',
+          '1 cucharada de aceite de oliva'
+        ],
+        steps: [
+          'Saltea en una sartén con aceite caliente el pollo y las tiras de pimiento a fuego fuerte durante 6 minutos.',
+          'Espolvorea el sazonador de fajitas y añade 2 cucharadas de agua.',
+          'Remueve 2 minutos más hasta que quede jugoso.',
+          'Calienta las tortillas 20 segundos en el microondas y rellena al gusto.'
+        ],
+        tip: 'Compra las bolsas de pimientos en tiras ya cortados en la sección de congelados: cero cuchillo y cero desperdicios.'
+      },
+      {
+        id: 'vago_41',
+        title: 'Spaghetti Aglio, Olio e Peperoncino en 10 Minutos',
+        category: 'Comidas',
+        time: '10 min',
+        laziness: 'Súper fácil',
+        tools: '1 olla + 1 sartén',
+        servings: '2 pers.',
+        image: 'https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?auto=format&fit=crop&w=800&q=80',
+        description: 'La receta italiana de emergencia por excelencia con ingredientes eternos de despensa: ajo, aceite bueno y un toque picante.',
+        ingredients: [
+          '200g de espaguetis',
+          '4 cucharadas de aceite de oliva virgen extra',
+          '3 dientes de ajo laminados',
+          '1 guindilla seca o cayena',
+          '40g de queso parmesano rallado'
+        ],
+        steps: [
+          'Cuece los espaguetis en agua hirviendo con sal siguiendo el tiempo del paquete.',
+          'Mientras tanto, dora suavemente los ajos laminados y la guindilla en el aceite a fuego bajo sin que se quemen.',
+          'Pasa los espaguetis directamente a la sartén con un cucharón del agua de cocción, remueve 1 minuto y sirve con parmesano.'
+        ],
+        tip: 'El agua de cocción con almidón emulsiona con el aceite creando una salsita brillante.'
+      },
+      {
+        id: 'vago_42',
+        title: 'Fabada Asturiana Express con Toque Casero',
+        category: 'Comidas',
+        time: '8 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 cazuela',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80',
+        description: 'Un clásico de bote elevado con un golpe de pimentón y aceite crudo para que parezca hecha a fuego lento.',
+        ingredients: [
+          '1 lata o tarro de fabada asturiana (420g)',
+          '1/2 cucharadita de pimentón de la Vera',
+          '1 cucharada de aceite de oliva virgen extra',
+          'Pan rústico para mojar'
+        ],
+        steps: [
+          'Vuelca la fabada en un cazo a fuego suave-medio durante 6 minutos removiendo con cuidado de no romper las fabes.',
+          'Justo antes de retirar, añade el pimentón y mezcla suavemente.',
+          'Sirve en plato hondo con un hilo de aceite de oliva crudo por encima.'
+        ],
+        tip: 'También puedes calentarla en un bol tapado en el microondas 3 minutos a potencia media.'
+      },
+      {
+        id: 'vago_43',
+        title: 'Burrito Bowl de Arroz, Alubias Negras y Maíz',
+        category: 'Comidas',
+        time: '7 min',
+        laziness: 'Cero esfuerzo',
+        tools: '1 bol',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1543352634-99a5d50ae78e?auto=format&fit=crop&w=800&q=80',
+        description: 'Bol estilo mexicano completísimo sin cocinar nada: vasito de arroz caliente y conservas bien aliñadas.',
+        ingredients: [
+          '1 vasito de arroz integral o blanco cocido',
+          '100g de alubias negras cocidas enjuagadas',
+          '3 cucharadas de maíz dulce',
+          '1/2 aguacate en dados',
+          '2 cucharadas de salsa mexicana o guacamole y queso rallado'
+        ],
+        steps: [
+          'Calienta el vasito de arroz 1 minuto en el microondas y ponlo de base en un bol.',
+          'Coloca encima por secciones las alubias negras, el maíz, el aguacate y el queso.',
+          'Corona con la salsa mexicana o guacamole y mezcla al comer.'
+        ],
+        tip: 'Unas tiras de pollo asado frío o caliente lo convierten en comida de atleta.'
+      },
+      {
+        id: 'vago_44',
+        title: 'Muslos de Pollo Crujientes en Freidora de Aire',
+        category: 'Comidas',
+        time: '20 min',
+        laziness: 'Sin vigilar',
+        tools: 'Airfryer',
+        servings: '2 pers.',
+        image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80',
+        description: 'Meter en la freidora de aire, poner el temporizador y olvidarte hasta que pite. Piel crujiente y carne jugosa.',
+        ingredients: [
+          '4 contramuslos o muslos de pollo',
+          '1 cucharada de aceite de oliva',
+          '1 cucharadita de ajo en polvo',
+          '1 cucharadita de pimentón dulce y sal'
+        ],
+        steps: [
+          'Embadurna el pollo con el aceite, la sal, el ajo en polvo y el pimentón.',
+          'Colócalo en la cesta de la freidora de aire a 195°C durante 18-20 minutos, dándole la vuelta a mitad de tiempo.',
+          'Saca y sirve con ensalada de bolsa o patatas.'
+        ],
+        tip: 'Pon un papel de horno perforado en el fondo de la cesta para no tener que fregar grasa.'
+      },
+
+      // ================= CENAS =================
       {
         id: 'vago_3',
         title: 'Salmón con Verduras al Papel de Horno',
@@ -538,485 +893,6 @@
         tip: 'Si tienes tostadora vertical ancha o sandwichera, dóblala por la mitad en media luna y hazla ahí sin vigilarla.'
       },
       {
-        id: 'vago_5',
-        title: 'Arroz Tres Delicias en 4 Minutos de Microondas',
-        category: 'Almuerzos',
-        time: '5 min',
-        laziness: 'Pereza Máxima',
-        tools: '1 bol',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
-        description: 'El truco definitivo usando vasitos de arroz ya cocido. Sabe igual que el del restaurante chino pero sin encender los fogones.',
-        ingredients: [
-          '1 vasito de arroz cocido',
-          '1 huevo grande',
-          '50g de taquitos de jamón cocido',
-          '50g de guisantes de lata',
-          '1 cucharada de salsa de soja',
-          '1 cucharadita de aceite de oliva'
-        ],
-        steps: [
-          'En un bol apto para microondas, bate el huevo con una pizca de sal y la cucharadita de aceite.',
-          'Mete el bol con el huevo al microondas durante 45 segundos a máxima potencia hasta que cuaje como una tortilla esponjosa.',
-          'Saca el bol y, con el mismo tenedor, trocea el huevo cuajado en pedacitos pequeños.',
-          'Vuelca encima el vasito de arroz cocido desmenuzado, los taquitos de jamón y los guisantes escurridos.',
-          'Añade la cucharada de salsa de soja, remueve bien todo y vuelve a meter el bol al microondas 2 minutos más.'
-        ],
-        tip: 'Añade unas gotas de aceite de sésamo o un poco de tortilla francesa cortada en tiras si te sobró de otra comida.'
-      },
-      {
-        id: 'vago_6',
-        title: 'Tostada Suprema de Aguacate, Huevo y Feta',
-        category: 'Desayunos',
-        time: '8 min',
-        laziness: 'Cero esfuerzo',
-        tools: '1 tostadora',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=800&q=80',
-        description: 'Un desayuno o cena ligera de cafetería moderna en menos de diez minutos. Llena muchísimo y tiene grasas saludables y proteínas.',
-        ingredients: [
-          '2 rebanadas de pan de hogaza',
-          '1 aguacate maduro',
-          '2 huevos cocidos',
-          '30g de queso feta',
-          '1 chorrito de zumo de limón',
-          '1 cucharada de aceite de oliva'
-        ],
-        steps: [
-          'Pon las dos rebanadas de pan en la tostadora hasta que queden bien crujientes para que aguanten el peso.',
-          'Parte el aguacate por la mitad, saca la pulpa con una cuchara directamente sobre las tostadas y aplástala con un tenedor.',
-          'Echa unas gotas de zumo de limón y sal por encima del aguacate.',
-          'Corta los huevos cocidos en rodajas y repártelos encima de cada tostada.',
-          'Desmenuza el queso feta por encima con los dedos y termina con un hilo fino de aceite de oliva.'
-        ],
-        tip: 'Compra los paquetes de huevos ya cocidos en el supermercado: duran semanas en la nevera y te ahorran 12 minutos de hervir agua.'
-      },
-      {
-        id: 'vago_7',
-        title: 'Mug Cake de Chocolate Fundido en 2 Minutos',
-        category: 'Postres',
-        time: '3 min',
-        laziness: 'Pereza Máxima',
-        tools: '1 taza',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
-        description: 'Bizcocho de chocolate tierno con corazón líquido hecho y comido dentro de la misma taza. El remedio definitivo para un antojo dulce nocturno.',
-        ingredients: [
-          '4 cucharadas de harina de trigo',
-          '3 cucharadas de azúcar',
-          '2 cucharadas de cacao puro en polvo',
-          '3 cucharadas de leche',
-          '2 cucharadas de aceite suave',
-          '1 onza de chocolate negro'
-        ],
-        steps: [
-          'Coge una taza grande de desayuno (de al menos 300ml para que no rebose al subir).',
-          'Echa dentro los ingredientes secos: la harina, el azúcar y el cacao en polvo. Mézclalos bien con un tenedor.',
-          'Añade la leche y el aceite, y remueve con el tenedor hasta obtener una crema espesa y sin grumos.',
-          'Clava la onza de chocolate justo en el centro de la masa hasta que quede cubierta.',
-          'Mete la taza en el microondas durante 1 minuto y 15 segundos a 800W.',
-          'Deja reposar 1 minuto antes de meter la cuchara para no quemarte con el chocolate fundido del interior.'
-        ],
-        tip: 'No te pases de tiempo en el microondas: 15 segundos de más pueden dejarlo seco. Si tu microondas es muy potente (1000W), ponlo solo 1 minuto.'
-      },
-      {
-        id: 'vago_8',
-        title: 'Ensalada Templada de Garbanzos y Atún',
-        category: '5 Minutos',
-        time: '5 min',
-        laziness: 'Sin cocinar',
-        tools: '1 bol',
-        servings: '1-2 pers.',
-        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
-        description: 'Nutritiva, saciante y lista en el tiempo que tardas en abrir dos conservas. No requiere encender absolutamente nada.',
-        ingredients: [
-          '200g de garbanzos cocidos',
-          '2 latas de atún en aceite de oliva',
-          '1 tomate maduro',
-          '1/4 de cebolleta',
-          '2 cucharadas de aceite de oliva'
-        ],
-        steps: [
-          'Vuelca los garbanzos en un colador y enjuágalos bajo el grifo con agua fría durante 10 segundos hasta que deje de salir espuma.',
-          'Escúrrelos bien y ponlos en un bol amplio.',
-          'Corta el tomate en cuadraditos pequeños y añádelo al bol junto con la cebolleta picada.',
-          'Abre las latas de atún, escúrrelas ligeramente y desmenúzalo por encima.',
-          'Aliña con aceite de oliva, unas gotas de vinagre y sal. Mezcla suavemente y listo para comer.'
-        ],
-        tip: 'Si te apetece templada en invierno, mete los garbanzos escurridos 1 minuto al microondas antes de añadir el tomate y el atún.'
-      },
-      {
-        id: 'vago_9',
-        title: 'Tortitas de Plátano y Avena (3 Ingredientes)',
-        category: 'Desayunos',
-        time: '10 min',
-        laziness: 'Súper fácil',
-        tools: '1 sartén + vaso',
-        servings: '1-2 pers.',
-        image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
-        description: 'Sin azúcar añadido, saludables y tiernas. Solo tienes que aplastar un plátano, mezclar con huevo y avena, y directo a la sartén.',
-        ingredients: [
-          '1 plátano maduro',
-          '2 huevos camperos grandes',
-          '4 cucharadas de copos de avena',
-          '1 pizca de canela en polvo'
-        ],
-        steps: [
-          'Pela el plátano en un plato hondo y aplástalo con un tenedor hasta hacerlo puré.',
-          'Añade los 2 huevos al plato y bate bien junto con el plátano.',
-          'Incorpora las 4 cucharadas de avena y la canela, mezcla bien y deja reposar la masa 2 minutos.',
-          'Calienta una sartén antiadherente a fuego medio con una gotita de aceite repartida con papel de cocina.',
-          'Vierte cucharadas de masa formando tortitas pequeñas y cocina 1 minuto y medio por cada lado.'
-        ],
-        tip: 'Sírvelas con un par de onzas de chocolate negro por encima mientras aún están calientes para que se derrita solo.'
-      },
-      {
-        id: 'vago_10',
-        title: 'Tarta de Queso Rápida en Vaso (Sin Horno)',
-        category: 'Postres',
-        time: '6 min',
-        laziness: 'Sin cocinar',
-        tools: '1 vaso',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80',
-        description: 'Todo el sabor de una cheesecake cremosa montada por capas en un vaso en 5 minutos, sin gelatina, sin horno y sin esperas.',
-        ingredients: [
-          '3 galletas tipo María o Digestive',
-          '100g de queso crema',
-          '2 cucharadas de yogur griego natural',
-          '1 cucharada de miel',
-          '2 cucharadas de mermelada de fresa'
-        ],
-        steps: [
-          'Mete las galletas dentro de una bolsita o envuélvelas en papel de cocina y aplástalas con un vaso hasta hacerlas migas.',
-          'Echa las migas de galleta en el fondo de un vaso ancho y presiónalas ligeramente con una cuchara.',
-          'En un bol pequeño, mezcla el queso crema con el yogur griego y la miel removiendo 30 segundos hasta que quede una crema lisa.',
-          'Vierte la crema de queso encima de la base de galleta en el vaso.',
-          'Corona con las dos cucharadas de mermelada por encima y cómela al momento.'
-        ],
-        tip: 'Si usas galletas Lotus caramelizadas y crema de cacao o dulce de leche por encima, queda a nivel de pastelería.'
-      },
-      {
-        id: 'vago_11',
-        title: 'Revuelto Cremoso de Huevos y Queso en Taza',
-        category: 'Desayunos',
-        time: '3 min',
-        laziness: 'Pereza Máxima',
-        tools: '1 taza',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80',
-        description: 'Huevos revueltos súper esponjosos listos en el microondas sin manchar una sola sartén ni tener que fregar aceite.',
-        ingredients: [
-          '2 huevos camperos grandes',
-          '2 cucharadas de leche',
-          '30g de queso rallado',
-          '1 pizca de sal y pimienta'
-        ],
-        steps: [
-          'Engrasa ligeramente el interior de una taza grande con una gota de aceite o mantequilla.',
-          'Casca los 2 huevos dentro, añade la leche, la sal y la pimienta, y bate bien con un tenedor.',
-          'Mete la taza al microondas 45 segundos a máxima potencia.',
-          'Sácala, añade el queso rallado, remueve con el tenedor y mete 30 segundos más hasta que cuaje jugoso.'
-        ],
-        tip: 'Añade unos trocitos de pavo o cebollino picado con tijeras justo antes de la segunda tanda de microondas.'
-      },
-      {
-        id: 'vago_12',
-        title: 'Bol de Yogur Griego, Granola y Miel Crujiente',
-        category: 'Desayunos',
-        time: '2 min',
-        laziness: 'Sin cocinar',
-        tools: '1 bol',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80',
-        description: 'Desayuno energético de cero esfuerzo: cremoso, crujiente y dulce en menos de lo que tarda en hacerse el café.',
-        ingredients: [
-          '200g de yogur griego natural',
-          '4 cucharadas de granola crujiente',
-          '1 plátano o puñado de frutos rojos',
-          '1 cucharada de miel'
-        ],
-        steps: [
-          'Vuelca el yogur griego en un bol y alísalo con el dorso de la cuchara.',
-          'Corta el plátano en rodajas directamente encima del bol.',
-          'Espolvorea la granola por encima para que mantenga todo su toque crujiente.',
-          'Termina con un hilo de miel por encima y come al instante.'
-        ],
-        tip: 'Si le añades una cucharada de crema de cacahuete te aguanta el hambre hasta la hora de comer sin pestañear.'
-      },
-      {
-        id: 'vago_13',
-        title: 'Sándwich Mixto Dorado con Costra de Queso',
-        category: 'Desayunos',
-        time: '6 min',
-        laziness: 'Súper fácil',
-        tools: '1 sartén',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80',
-        description: 'El bikini de toda la vida elevado a otro nivel tostando un poco de queso por fuera para dejarlo crujiente y dorado.',
-        ingredients: [
-          '2 rebanadas de pan de molde brioche',
-          '2 lonchas de jamón cocido',
-          '3 lonchas de queso havarti o cheddar',
-          '1 nuez de mantequilla'
-        ],
-        steps: [
-          'Monta el sándwich poniendo 2 lonchas de queso y el jamón en medio.',
-          'Unta ligeramente las caras exteriores del pan con mantequilla.',
-          'Dóralo en una sartén a fuego medio 2 minutos por un lado, dale la vuelta y pon la tercera loncha de queso encima.',
-          'Cuando se funda un poco, dale una vuelta rápida 20 segundos para que ese queso exterior se tueste crujiente.'
-        ],
-        tip: 'Un toque de orégano seco por dentro lo convierte al instante en un sándwich estilo pizza.'
-      },
-      {
-        id: 'vago_14',
-        title: 'Avena Nocturna de Cacao (Overnight Oats)',
-        category: 'Desayunos',
-        time: '3 min',
-        laziness: 'Sin cocinar',
-        tools: '1 tarro',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80',
-        description: 'La preparas en 2 minutos por la noche removiendo en un vaso y por la mañana tienes un pudin frío cremoso listo en la nevera.',
-        ingredients: [
-          '5 cucharadas de copos de avena suaves',
-          '150ml de leche o bebida vegetal',
-          '1 cucharada de cacao puro en polvo',
-          '1 cucharadita de miel o sirope'
-        ],
-        steps: [
-          'Pon la avena, el cacao y la miel dentro de un tarro o vaso ancho.',
-          'Vierte la leche encima y remueve con una cuchara hasta que no queden grumos secos.',
-          'Tápalo y déjalo en la nevera toda la noche (mínimo 4 horas).',
-          'Por la mañana remueve, pon unas rodajas de plátano o nueces encima y listo.'
-        ],
-        tip: 'Haz 2 o 3 tarros el domingo por la noche y tienes el desayuno de media semana solucionado.'
-      },
-      {
-        id: 'vago_15',
-        title: 'Torrija Express de Pan de Molde en Sartén',
-        category: 'Desayunos',
-        time: '8 min',
-        laziness: 'Súper fácil',
-        tools: '1 sartén + plato',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=80',
-        description: 'Desayuno de domingo en menos de 10 minutos con ingredientes que siempre hay en casa.',
-        ingredients: [
-          '2 rebanadas gruesas de pan de molde',
-          '1 huevo grande',
-          '80ml de leche',
-          '1 cucharadita de azúcar y canela',
-          '1 nuez de mantequilla'
-        ],
-        steps: [
-          'Bate en un plato hondo el huevo con la leche, el azúcar y la canela.',
-          'Empapa las rebanadas de pan 15 segundos por cada lado sin que lleguen a romperse.',
-          'Derrite la mantequilla en una sartén a fuego medio y dora las rebanadas 2 minutos por cada lado.',
-          'Sirve calientes con un poco más de canela o un chorrito de miel.'
-        ],
-        tip: 'Si usas pan tipo brioche queda el doble de tierno y apenas necesita azúcar.'
-      },
-      {
-        id: 'vago_16',
-        title: 'Gnocchi Salteados con Pesto y Cherrys en 6 Minutos',
-        category: 'Almuerzos',
-        time: '6 min',
-        laziness: 'Pereza Máxima',
-        tools: '1 sartén',
-        servings: '1-2 pers.',
-        image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80',
-        description: 'Los ñoquis frescos no hace falta ni cocerlos en agua: directos a la sartén quedan crujientes por fuera y tiernos por dentro.',
-        ingredients: [
-          '300g de gnocchi frescos de patata',
-          '2 cucharadas de salsa pesto',
-          '100g de tomates cherry',
-          '30g de queso parmesano rallado',
-          '1 cucharada de aceite de oliva'
-        ],
-        steps: [
-          'Calienta la cucharada de aceite en una sartén amplia a fuego medio-alto.',
-          'Echa los gnocchi directamente del paquete junto con los tomates cherry enteros.',
-          'Saltea removiendo durante 5 minutos hasta que los gnocchi estén doraditos y los tomates empiecen a abrirse.',
-          'Apaga el fuego, añade las 2 cucharadas de pesto, mezcla bien y sirve con parmesano por encima.'
-        ],
-        tip: 'Si quieres añadir proteína sin esfuerzo, tira unas bolitas de mozzarella fresca al apagar el fuego.'
-      },
-      {
-        id: 'vago_17',
-        title: 'Arroz Frito con Pollo y Salsa Teriyaki Express',
-        category: 'Almuerzos',
-        time: '9 min',
-        laziness: 'Cero esfuerzo',
-        tools: '1 sartén',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
-        description: 'Plato único completo usando vasito de arroz y tiras de pollo ya cocinadas. Sabor de restaurante asiático en un periquete.',
-        ingredients: [
-          '1 vasito de arroz basmati o largo cocido',
-          '120g de tiras de pollo asado',
-          '1 huevo',
-          '2 cucharadas de salsa teriyaki o soja',
-          '1 cucharada de aceite de oliva'
-        ],
-        steps: [
-          'Calienta el aceite en una sartén a fuego alto y saltea las tiras de pollo 2 minutos.',
-          'Aparta el pollo a un lado de la sartén, casca el huevo en el hueco libre y revuélvelo 40 segundos hasta que cuaje.',
-          'Vuelca el vasito de arroz cocido y desmenúzalo con la espátula mezclándolo todo.',
-          'Vierte la salsa teriyaki, saltea 2 minutos más a fuego vivo y sirve caliente.'
-        ],
-        tip: 'Unas semillas de sésamo o cebolleta picada por encima le dan el toque final.'
-      },
-      {
-        id: 'vago_18',
-        title: 'Lentejas Express con Chorizo y Verduras de Bote',
-        category: 'Almuerzos',
-        time: '10 min',
-        laziness: 'Cero esfuerzo',
-        tools: '1 olla',
-        servings: '2 pers.',
-        image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
-        description: 'Platos de cuchara caseros sin remojar ni esperar una hora: usando lentejas ya cocidas quedan espectaculares en 10 minutos.',
-        ingredients: [
-          '1 bote grande de lentejas cocidas (400g)',
-          '60g de chorizo en rodajas',
-          '3 cucharadas de tomate frito',
-          '250ml de caldo de verduras o agua',
-          '1/2 cucharadita de pimentón dulce'
-        ],
-        steps: [
-          'Dora las rodajas de chorizo en una olla pequeña a fuego medio durante 2 minutos para que suelten su sabor.',
-          'Añade el tomate frito y el pimentón, remueve 15 segundos para que no se queme.',
-          'Vuelca el bote de lentejas (sin enjuagar si quieres el caldo más espesito, o enjuagadas si lo prefieres más ligero) y el caldo.',
-          'Deja hervir suave durante 6 minutos para que se integren todos los sabores y sirve.'
-        ],
-        tip: 'Añade un puñado de espinacas frescas en el último minuto para sumar verdura sin picar nada.'
-      },
-      {
-        id: 'vago_19',
-        title: 'Pechuga de Pollo Jugosa a la Crema de Mostaza',
-        category: 'Almuerzos',
-        time: '12 min',
-        laziness: 'Súper fácil',
-        tools: '1 sartén',
-        servings: '1-2 pers.',
-        image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
-        description: 'Filetes de pollo que nunca quedan secos gracias a una salsa cremosa hecha en la misma sartén en 2 minutos.',
-        ingredients: [
-          '2 filetes de pechuga de pollo',
-          '100ml de nata líquida para cocinar',
-          '1 cucharada de mostaza suave o antigua',
-          '1 cucharada de aceite de oliva',
-          'Sal y pimienta negra'
-        ],
-        steps: [
-          'Salpimenta los filetes de pollo y dóralos en una sartén con aceite a fuego medio-alto 3 minutos por cada lado.',
-          'Baja el fuego al mínimo y vierte directamente la nata líquida y la cucharada de mostaza en la sartén.',
-          'Remueve bien para mezclar la salsa con los jugos del pollo y deja hacer chup-chup 2 minutos hasta que espese.',
-          'Sirve el pollo bañado con la salsa.'
-        ],
-        tip: 'Acompaña con un vasito de arroz blanco o patatas de bolsa y tienes menú completo.'
-      },
-      {
-        id: 'vago_20',
-        title: 'Cuscús Express Mediterráneo con Pollo y Pasas',
-        category: 'Almuerzos',
-        time: '7 min',
-        laziness: 'Pereza Máxima',
-        tools: '1 bol + hervidor',
-        servings: '1-2 pers.',
-        image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80',
-        description: 'El cuscús no se cuece: solo se hidrata 5 minutos con agua caliente tapado con un plato. Limpio, rápido y completísimo.',
-        ingredients: [
-          '100g de cuscús precocido',
-          '100ml de caldo caliente o agua con sal',
-          '100g de tiras de pollo cocinado',
-          '1 puñado de pasas y nueces',
-          '1 cucharada de aceite de oliva'
-        ],
-        steps: [
-          'Pon el cuscús seco en un bol, añade una pizca de sal y la cucharada de aceite.',
-          'Vierte el mismo volumen de agua o caldo hirviendo encima, tapa el bol con un plato y deja reposar 5 minutos exactos.',
-          'Destapa, ahueca los granos con un tenedor y mezcla con las tiras de pollo, las pasas y las nueces.',
-          'Listo para comer templado o frío.'
-        ],
-        tip: 'Un chorrito de zumo de limón y un poco de comino lo dejan digno de restaurante.'
-      },
-      {
-        id: 'vago_21',
-        title: 'Macarrones Gratinados al Microondas en 5 Minutos',
-        category: 'Almuerzos',
-        time: '5 min',
-        laziness: 'Pereza Máxima',
-        tools: '1 plato hondo',
-        servings: '1 pers.',
-        image: 'https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?auto=format&fit=crop&w=800&q=80',
-        description: 'Usando pasta ya cocida de bolsa (de las que vienen listas para calentar), tienes macarrones con tomate, atún y queso fundido sin encender el horno.',
-        ingredients: [
-          '1 bolsa individual de pasta cocida (200g)',
-          '4 cucharadas de tomate frito',
-          '1 lata de atún escurrida',
-          '50g de queso rallado para fundir',
-          '1 pizca de orégano'
-        ],
-        steps: [
-          'Vuelca la pasta cocida en un plato hondo apto para microondas.',
-          'Mezcla bien con el tomate frito y el atún desmenuzado.',
-          'Cubre toda la superficie con el queso rallado y espolvorea orégano.',
-          'Calienta en el microondas durante 2 minutos y medio hasta que el queso burbujee fundido.'
-        ],
-        tip: 'Si tienes freidora de aire, mételo ahí 4 minutos a 190°C en un molde apto y el queso quedará dorado y gratinado de verdad.'
-      },
-      {
-        id: 'vago_22',
-        title: 'Albóndigas de Bote Glaseadas con Patatas Paja',
-        category: 'Almuerzos',
-        time: '6 min',
-        laziness: 'Pereza Máxima',
-        tools: '1 sartén',
-        servings: '1-2 pers.',
-        image: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80',
-        description: 'Truco para convertir unas albóndigas en conserva normales en un plato sabroso y casero en cuestión de minutos.',
-        ingredients: [
-          '1 lata de albóndigas en salsa',
-          '1 cucharada de salsa de soja o barbacoa',
-          '1/2 bolsa de patatas paja',
-          '1 pizca de pimienta negra'
-        ],
-        steps: [
-          'Vuelca las albóndigas con su salsa en una sartén pequeña a fuego medio.',
-          'Añade la cucharada de salsa de soja (o barbacoa) para potenciar el sabor y reducir la salsa.',
-          'Deja hervir 4 minutos removiendo suavemente hasta que la salsa espese brillante.',
-          'Sirve en el plato acompañadas al lado con las patatas paja crujientes.'
-        ],
-        tip: 'Un huevo frito encima de las patatas paja convierte esto en un festín total.'
-      },
-      {
-        id: 'vago_23',
-        title: 'Fajitas Express de Ternera o Pollo y Pimientos',
-        category: 'Almuerzos',
-        time: '11 min',
-        laziness: 'Súper fácil',
-        tools: '1 sartén',
-        servings: '2 pers.',
-        image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
-        description: 'Salteado rápido en una sola sartén con tiras de carne y tiras de pimiento ya cortadas (frescas o congeladas).',
-        ingredients: [
-          '250g de tiras de pechuga de pollo',
-          '150g de tiras de pimiento tricolor',
-          '4 tortillas de trigo',
-          '1 sobre de sazonador para fajitas',
-          '1 cucharada de aceite de oliva'
-        ],
-        steps: [
-          'Saltea en una sartén con aceite caliente el pollo y las tiras de pimiento a fuego fuerte durante 6 minutos.',
-          'Espolvorea el sazonador de fajitas y añade 2 cucharadas de agua.',
-          'Remueve 2 minutos más hasta que quede jugoso.',
-          'Calienta las tortillas 20 segundos en el microondas y rellena al gusto.'
-        ],
-        tip: 'Compra las bolsas de pimientos en tiras ya cortados en la sección de congelados: cero cuchillo y cero desperdicios.'
-      },
-      {
         id: 'vago_24',
         title: 'Tortilla Francesa Rellena de Jamón y Queso Fundido',
         category: 'Cenas',
@@ -1043,11 +919,11 @@
       },
       {
         id: 'vago_25',
-        title: 'Pizza Express en Pan de Pita o Tortilla de Trigo',
+        title: 'Pizza Express en Tortilla de Trigo o Pan de Pita',
         category: 'Cenas',
         time: '8 min',
         laziness: 'Cero esfuerzo',
-        tools: '1 bandeja / Airfryer',
+        tools: 'Airfryer / Horno',
         servings: '1 pers.',
         image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
         description: 'Base fina y súper crujiente sin amasar ni esperar fermentaciones. Se hace en 6 minutos en freidora de aire u horno.',
@@ -1189,7 +1065,7 @@
       {
         id: 'vago_31',
         title: 'Brócoli con Queso Fundido al Microondas en 5 Minutos',
-        category: '5 Minutos',
+        category: 'Cenas',
         time: '5 min',
         laziness: 'Pereza Máxima',
         tools: '1 bol',
@@ -1210,34 +1086,9 @@
         tip: 'Con unos taquitos de bacon o jamón por encima está tan bueno que parece otro plato.'
       },
       {
-        id: 'vago_32',
-        title: 'Nachos Express con Queso, Guacamole y Pico de Gallo',
-        category: '5 Minutos',
-        time: '4 min',
-        laziness: 'Pereza Máxima',
-        tools: '1 plato grande',
-        servings: '2 pers.',
-        image: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=80',
-        description: 'Picoteo o cena informal lista en 4 minutos montada directamente en el plato en el que se come.',
-        ingredients: [
-          '1 bolsa de totopos de maíz (nachos)',
-          '100g de queso cheddar rallado',
-          '1 tarrina de guacamole preparado',
-          '1 tomate picado en daditos',
-          'Jalapeños en rodajas (opcional)'
-        ],
-        steps: [
-          'Extiende los totopos en un plato amplio apto para microondas.',
-          'Reparte el queso cheddar rallado por encima.',
-          'Calienta en el microondas 1 minuto y 15 segundos hasta que el queso se funda.',
-          'Pon cucharadas de guacamole frío y el tomate picado por encima y sirve al momento.'
-        ],
-        tip: 'Si tienes un bote de alubias negras o maíz dulce, escúrrelo y échalo antes de fundir el queso.'
-      },
-      {
         id: 'vago_33',
         title: 'Ensalada Caprese en 3 Minutos (Mozzarella y Tomate)',
-        category: '5 Minutos',
+        category: 'Cenas',
         time: '3 min',
         laziness: 'Sin cocinar',
         tools: '1 plato',
@@ -1261,7 +1112,7 @@
       {
         id: 'vago_34',
         title: 'Patata Asada Rellena al Microondas en 8 Minutos',
-        category: '5 Minutos',
+        category: 'Cenas',
         time: '8 min',
         laziness: 'Cero esfuerzo',
         tools: '1 plato',
@@ -1284,27 +1135,578 @@
         tip: 'Puedes usar las bolsas de patatas especiales para microondas del súper: salen aún más tiernas en 6 minutos.'
       },
       {
-        id: 'vago_35',
-        title: 'Hummus con Crudités y Pan Tostado Express',
-        category: '5 Minutos',
-        time: '3 min',
-        laziness: 'Sin cocinar',
-        tools: '1 bol',
-        servings: '1-2 pers.',
-        image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=800&q=80',
-        description: 'Cena ligera o picoteo saludable sin tocar una sartén.',
+        id: 'vago_45',
+        title: 'Sopa Rápida de Fideos con Huevo Escalfado en 6 Minutos',
+        category: 'Cenas',
+        time: '6 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 cazo',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+        description: 'Cena calentita de invierno en 6 minutos usando caldo de brick y fideos cabello de ángel.',
         ingredients: [
-          '1 tarrina de hummus clásico o de aguacate',
-          '1 bolsa de zanahorias baby lavadas',
-          '4 picos de pan o pan de pita tostado',
-          '1 chorrito de aceite de oliva y pimentón dulce'
+          '400ml de caldo de pollo de brick',
+          '50g de fideos finos (cabello de ángel)',
+          '1 huevo',
+          '30g de taquitos de jamón serrano'
         ],
         steps: [
-          'Sirve el hummus en un plato hondo haciendo un remolino con la cuchara.',
-          'Riégalo con un hilo de aceite de oliva y espolvorea un toque de pimentón dulce.',
-          'Coloca alrededor las zanahorias baby y el pan tostado para dipear.'
+          'Pon el caldo a hervir en un cazo pequeño a fuego fuerte.',
+          'Cuando hierva, echa los fideos finos y los taquitos de jamón.',
+          'Al minuto, casca el huevo dentro del caldo hirviendo, apaga el fuego, tapa el cazo 2 minutos y sirve.'
         ],
-        tip: 'Las zanahorias baby ya vienen peladas y lavadas: abrir la bolsa y mojar.'
+        tip: 'El calor residual cuaja el huevo dejándolo tierno y delicioso sin manchar nada más.'
+      },
+      {
+        id: 'vago_46',
+        title: 'Huevos al Plato con Tomate y Guisantes al Microondas',
+        category: 'Cenas',
+        time: '4 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 plato hondo',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=800&q=80',
+        description: 'Versión ultra rápida de los clásicos huevos a la flamenca sin encender el horno.',
+        ingredients: [
+          '4 cucharadas de tomate frito',
+          '2 huevos',
+          '2 cucharadas de guisantes de lata',
+          '30g de taquitos de jamón o chorizo',
+          'Sal y orégano'
+        ],
+        steps: [
+          'Pon el tomate frito en la base de un plato hondo apto para microondas junto con los guisantes y el jamón.',
+          'Casca los 2 huevos encima y pincha ligeramente cada yema con la punta de un cuchillo.',
+          'Tapa con papel film o una tapa de microondas y cocina 1 minuto y 40 segundos a potencia media-alta.'
+        ],
+        tip: 'Pinchar la yema evita que explote en el microondas y deja que se cocine uniforme.'
+      },
+      {
+        id: 'vago_47',
+        title: 'Ensalada César Express con Pollo Crujiente',
+        category: 'Cenas',
+        time: '5 min',
+        laziness: 'Sin cocinar',
+        tools: '1 bol',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=800&q=80',
+        description: 'Bolsa de brotes tiernos, tiras de pollo ya hechas y salsa César: cena lista en 3 minutos.',
+        ingredients: [
+          '1 bolsa de lechuga romana o brotes tiernos',
+          '120g de tiras de pollo asado o empanado',
+          '30g de lascas de queso parmesano',
+          '1 puñado de picatostes de bolsa',
+          '3 cucharadas de salsa César'
+        ],
+        steps: [
+          'Vuelca la bolsa de lechuga en un bol grande.',
+          'Añade las tiras de pollo (puedes darles 40 segundos de microondas si las prefieres templadas).',
+          'Incorpora el parmesano, los picatostes y la salsa César, mezcla y listo.'
+        ],
+        tip: 'Añade los picatostes justo al final para que no se ablanden.'
+      },
+
+      // ================= MERIENDAS (MUY SENCILLAS Y RÁPIDAS) =================
+      {
+        id: 'vago_32',
+        title: 'Nachos Express con Queso y Guacamole en 3 Minutos',
+        category: 'Meriendas',
+        time: '3 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 plato',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=80',
+        description: 'Merienda salada súper rápida para compartir o picar viendo una serie sin manchar nada.',
+        ingredients: [
+          '1 puñado grande de totopos de maíz (nachos)',
+          '60g de queso cheddar rallado',
+          '2 cucharadas de guacamole preparado'
+        ],
+        steps: [
+          'Extiende los totopos en un plato apto para microondas.',
+          'Reparte el queso cheddar por encima y calienta 1 minuto hasta que funda.',
+          'Pon cucharadas de guacamole frío encima y come al momento.'
+        ],
+        tip: 'Si tienes jalapeños en rodajas, pon 4 o 5 por encima antes de fundir el queso.'
+      },
+      {
+        id: 'vago_35',
+        title: 'Hummus con Zanahorias Baby y Picos de Pan',
+        category: 'Meriendas',
+        time: '2 min',
+        laziness: 'Sin cocinar',
+        tools: '1 bol',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=800&q=80',
+        description: 'Merienda saludable en 2 minutos abriendo la tarrina y mojando directamente.',
+        ingredients: [
+          '1 tarrina de hummus clásico o de aguacate',
+          '1 puñado de zanahorias baby lavadas',
+          '4 picos de pan o regañás',
+          '1 chorrito de aceite de oliva'
+        ],
+        steps: [
+          'Sirve el hummus en un cuenco pequeño o ábrelo directamente.',
+          'Riégalo con unas gotas de aceite de oliva.',
+          'Moja las zanahorias baby y los picos de pan.'
+        ],
+        tip: 'Las zanahorias baby ya vienen peladas y listas para comer.'
+      },
+      {
+        id: 'vago_48',
+        title: 'Rollito Dulce de Plátano, Crema de Cacao y Tortilla',
+        category: 'Meriendas',
+        time: '2 min',
+        laziness: 'Sin cocinar',
+        tools: '1 cuchillo',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
+        description: 'Merienda dulce en 2 minutos enrollando un plátano entero dentro de una tortilla de trigo untada.',
+        ingredients: [
+          '1 tortilla de trigo mediana',
+          '1 plátano maduro',
+          '1 cucharada generosa de crema de cacao o cacahuete'
+        ],
+        steps: [
+          'Extiende la tortilla de trigo en un plato y úntala con la crema de cacao o cacahuete.',
+          'Coloca el plátano pelado entero en un extremo y enrolla apretando como un sushi gigante.',
+          'Córtalo en rodajas gruesas o cómelo entero a mordiscos.'
+        ],
+        tip: 'Si lo metes 15 segundos al microondas antes de comer, el chocolate queda fundido.'
+      },
+      {
+        id: 'vago_49',
+        title: 'Tostada Rápida de Queso Crema y Mermelada de Fresa',
+        category: 'Meriendas',
+        time: '3 min',
+        laziness: 'Cero esfuerzo',
+        tools: '1 tostadora',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=80',
+        description: 'Sabe exactamente igual que una tarta de queso pero tardas 3 minutos en prepararla.',
+        ingredients: [
+          '2 rebanadas de pan de molde o pan tostado',
+          '2 cucharadas de queso crema tipo Philadelphia',
+          '2 cucharaditas de mermelada de fresa o frambuesa'
+        ],
+        steps: [
+          'Tuesta las rebanadas de pan hasta que estén crujientes.',
+          'Unta una capa generosa de queso crema en cada rebanada.',
+          'Pon encima la mermelada y disfruta.'
+        ],
+        tip: 'Si desmenuzas media galleta María por encima parece cheesecake auténtica.'
+      },
+      {
+        id: 'vago_50',
+        title: 'Palomitas Caseras en Bol de Cristal al Microondas',
+        category: 'Meriendas',
+        time: '4 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 bol',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=800&q=80',
+        description: 'Palomitas recién hechas sin aditivos en 3 minutos dentro de un bol tapado con un plato.',
+        ingredients: [
+          '50g de maíz para palomitas',
+          '1 cucharadita de aceite de oliva o girasol',
+          '1 pizca de sal'
+        ],
+        steps: [
+          'Pon el maíz y la cucharadita de aceite en un bol hondo apto para microondas y remueve.',
+          'Tapa el bol con un plato llano y mete al microondas 3 minutos a máxima potencia (para cuando pasen 2 segundos entre explosiones).',
+          'Destapa con cuidado con el vapor, añade sal y a comer en el mismo bol.'
+        ],
+        tip: 'Si las prefieres dulces, espolvorea un poco de azúcar glas o canela recién hechas.'
+      },
+      {
+        id: 'vago_51',
+        title: 'Sándwich Rápido de Crema de Cacahuete y Plátano',
+        category: 'Meriendas',
+        time: '2 min',
+        laziness: 'Sin cocinar',
+        tools: 'Ninguno',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80',
+        description: 'Merienda energética clásica de 2 minutos que quita el hambre al instante.',
+        ingredients: [
+          '2 rebanadas de pan de molde',
+          '1 cucharada de crema de cacahuete',
+          '1/2 plátano en rodajas'
+        ],
+        steps: [
+          'Unta la crema de cacahuete en una rebanada de pan.',
+          'Coloca encima el plátano cortado en rodajas.',
+          'Tapa con la otra rebanada y listo.'
+        ],
+        tip: 'Unas pepitas de chocolate negro por dentro lo hacen irresistible.'
+      },
+      {
+        id: 'vago_52',
+        title: 'Bikini Frío de Jamón Serrano, Tomate y Aceite',
+        category: 'Meriendas',
+        time: '3 min',
+        laziness: 'Sin cocinar',
+        tools: 'Ninguno',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=800&q=80',
+        description: 'La merienda española infalible de toda la vida en 3 minutos.',
+        ingredients: [
+          '1 panecillo o mollete abierto',
+          '3 lonchas de jamón serrano',
+          '2 cucharadas de tomate triturado natural',
+          '1 chorrito de aceite de oliva virgen extra'
+        ],
+        steps: [
+          'Abre el panecillo y úntalo con el tomate triturado.',
+          'Añade un buen chorrito de aceite de oliva.',
+          'Coloca las lonchas de jamón serrano encima y cierra el bocadillo.'
+        ],
+        tip: 'Si tuestas el pan 1 minuto antes queda aún más crujiente.'
+      },
+      {
+        id: 'vago_53',
+        title: 'Manzana en Gajos con Crema de Cacahuete y Canela',
+        category: 'Meriendas',
+        time: '2 min',
+        laziness: 'Sin cocinar',
+        tools: '1 plato',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=800&q=80',
+        description: 'Crujiente, dulce y saciante en dos minutos sin encender nada.',
+        ingredients: [
+          '1 manzana roja o verde lavada',
+          '2 cucharadas de crema de cacahuete',
+          '1 pizca de canela en polvo'
+        ],
+        steps: [
+          'Corta la manzana en gajos quitando el corazón.',
+          'Pon la crema de cacahuete en un lado del plato con un toque de canela.',
+          'Moja cada gajo de manzana y come.'
+        ],
+        tip: 'Con un chorrito de miel por encima está brutal.'
+      },
+      {
+        id: 'vago_54',
+        title: 'Tosta Rápida de Aguacate y Pavo en 3 Minutos',
+        category: 'Meriendas',
+        time: '3 min',
+        laziness: 'Cero esfuerzo',
+        tools: '1 tostadora',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=800&q=80',
+        description: 'Merienda salada ligera y proteica en menos de tres minutos.',
+        ingredients: [
+          '1 rebanada grande de pan tostado',
+          '1/2 aguacate maduro',
+          '2 lonchas de pechuga de pavo',
+          '1 pizca de sal y pimienta'
+        ],
+        steps: [
+          'Tuesta la rebanada de pan.',
+          'Aplasta el medio aguacate encima con un tenedor y pon sal y pimienta.',
+          'Coloca las lonchas de pavo encima y listo.'
+        ],
+        tip: 'Unas semillas de sésamo o chía por encima le dan un toque crujiente.'
+      },
+      {
+        id: 'vago_55',
+        title: 'Batido Cremoso de Plátano, Leche y Galletas en 2 Minutos',
+        category: 'Meriendas',
+        time: '2 min',
+        laziness: 'Sin cocinar',
+        tools: '1 batidora',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80',
+        description: 'La merienda líquida clásica de infancia lista en 60 segundos de batidora.',
+        ingredients: [
+          '1 plátano maduro',
+          '200ml de leche fría',
+          '3 galletas tipo María',
+          '1 pizca de canela'
+        ],
+        steps: [
+          'Mete el plátano troceado, la leche fría, las galletas y la canela en el vaso de la batidora.',
+          'Bate 30 segundos hasta que quede espumoso y sin grumos.',
+          'Sirve en un vaso alto y bebe al momento.'
+        ],
+        tip: 'Añade una cucharadita de cacao en polvo si lo quieres de chocolate.'
+      },
+
+      // ================= DESAYUNOS =================
+      {
+        id: 'vago_6',
+        title: 'Tostada Suprema de Aguacate, Huevo y Feta',
+        category: 'Desayunos',
+        time: '8 min',
+        laziness: 'Cero esfuerzo',
+        tools: '1 tostadora',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=800&q=80',
+        description: 'Un desayuno de cafetería moderna en menos de diez minutos. Llena muchísimo y tiene grasas saludables y proteínas.',
+        ingredients: [
+          '2 rebanadas de pan de hogaza',
+          '1 aguacate maduro',
+          '2 huevos cocidos',
+          '30g de queso feta',
+          '1 chorrito de zumo de limón',
+          '1 cucharada de aceite de oliva'
+        ],
+        steps: [
+          'Pon las dos rebanadas de pan en la tostadora hasta que queden bien crujientes para que aguanten el peso.',
+          'Parte el aguacate por la mitad, saca la pulpa con una cuchara directamente sobre las tostadas y aplástala con un tenedor.',
+          'Echa unas gotas de zumo de limón y sal por encima del aguacate.',
+          'Corta los huevos cocidos en rodajas y repártelos encima de cada tostada.',
+          'Desmenuza el queso feta por encima con los dedos y termina con un hilo fino de aceite de oliva.'
+        ],
+        tip: 'Compra los paquetes de huevos ya cocidos en el supermercado: duran semanas en la nevera y te ahorran 12 minutos de hervir agua.'
+      },
+      {
+        id: 'vago_9',
+        title: 'Tortitas de Plátano y Avena (3 Ingredientes)',
+        category: 'Desayunos',
+        time: '10 min',
+        laziness: 'Súper fácil',
+        tools: '1 sartén + vaso',
+        servings: '1-2 pers.',
+        image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
+        description: 'Sin azúcar añadido, saludables y tiernas. Solo tienes que aplastar un plátano, mezclar con huevo y avena, y directo a la sartén.',
+        ingredients: [
+          '1 plátano maduro',
+          '2 huevos camperos grandes',
+          '4 cucharadas de copos de avena',
+          '1 pizca de canela en polvo'
+        ],
+        steps: [
+          'Pela el plátano en un plato hondo y aplástalo con un tenedor hasta hacerlo puré.',
+          'Añade los 2 huevos al plato y bate bien junto con el plátano.',
+          'Incorpora las 4 cucharadas de avena y la canela, mezcla bien y deja reposar la masa 2 minutos.',
+          'Calienta una sartén antiadherente a fuego medio con una gotita de aceite repartida con papel de cocina.',
+          'Vierte cucharadas de masa formando tortitas pequeñas y cocina 1 minuto y medio por cada lado.'
+        ],
+        tip: 'Sírvelas con un par de onzas de chocolate negro por encima mientras aún están calientes para que se derrita solo.'
+      },
+      {
+        id: 'vago_11',
+        title: 'Revuelto Cremoso de Huevos y Queso en Taza',
+        category: 'Desayunos',
+        time: '3 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 taza',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80',
+        description: 'Huevos revueltos súper esponjosos listos en el microondas sin manchar una sola sartén ni tener que fregar aceite.',
+        ingredients: [
+          '2 huevos camperos grandes',
+          '2 cucharadas de leche',
+          '30g de queso rallado',
+          '1 pizca de sal y pimienta'
+        ],
+        steps: [
+          'Engrasa ligeramente el interior de una taza grande con una gota de aceite o mantequilla.',
+          'Casca los 2 huevos dentro, añade la leche, la sal y la pimienta, y bate bien con un tenedor.',
+          'Mete la taza al microondas 45 segundos a máxima potencia.',
+          'Sácala, añade el queso rallado, remueve con el tenedor y mete 30 segundos más hasta que cuaje jugoso.'
+        ],
+        tip: 'Añade unos trocitos de pavo o cebollino picado con tijeras justo antes de la segunda tanda de microondas.'
+      },
+      {
+        id: 'vago_12',
+        title: 'Bol de Yogur Griego, Granola y Miel Crujiente',
+        category: 'Desayunos',
+        time: '2 min',
+        laziness: 'Sin cocinar',
+        tools: '1 bol',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80',
+        description: 'Desayuno energético de cero esfuerzo: cremoso, crujiente y dulce en menos de lo que tarda en hacerse el café.',
+        ingredients: [
+          '200g de yogur griego natural',
+          '4 cucharadas de granola crujiente',
+          '1 plátano o puñado de frutos rojos',
+          '1 cucharada de miel'
+        ],
+        steps: [
+          'Vuelca el yogur griego en un bol y alísalo con el dorso de la cuchara.',
+          'Corta el plátano en rodajas directamente encima del bol.',
+          'Espolvorea la granola por encima para que mantenga todo su toque crujiente.',
+          'Termina con un hilo de miel por encima y come al instante.'
+        ],
+        tip: 'Si le añades una cucharada de crema de cacahuete te aguanta el hambre hasta la hora de comer sin pestañear.'
+      },
+      {
+        id: 'vago_13',
+        title: 'Sándwich Mixto Dorado con Costra de Queso',
+        category: 'Desayunos',
+        time: '6 min',
+        laziness: 'Súper fácil',
+        tools: '1 sartén',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80',
+        description: 'El bikini de toda la vida elevado a otro nivel tostando un poco de queso por fuera para dejarlo crujiente y dorado.',
+        ingredients: [
+          '2 rebanadas de pan de molde brioche',
+          '2 lonchas de jamón cocido',
+          '3 lonchas de queso havarti o cheddar',
+          '1 nuez de mantequilla'
+        ],
+        steps: [
+          'Monta el sándwich poniendo 2 lonchas de queso y el jamón en medio.',
+          'Unta ligeramente las caras exteriores del pan con mantequilla.',
+          'Dóralo en una sartén a fuego medio 2 minutos por un lado, dale la vuelta y pon la tercera loncha de queso encima.',
+          'Cuando se funda un poco, dale una vuelta rápida 20 segundos para que ese queso exterior se tueste crujiente.'
+        ],
+        tip: 'Un toque de orégano seco por dentro lo convierte al instante en un sándwich estilo pizza.'
+      },
+      {
+        id: 'vago_14',
+        title: 'Avena Nocturna de Cacao (Overnight Oats)',
+        category: 'Desayunos',
+        time: '3 min',
+        laziness: 'Sin cocinar',
+        tools: '1 tarro',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80',
+        description: 'La preparas en 2 minutos por la noche removiendo en un vaso y por la mañana tienes un pudin frío cremoso listo en la nevera.',
+        ingredients: [
+          '5 cucharadas de copos de avena suaves',
+          '150ml de leche o bebida vegetal',
+          '1 cucharada de cacao puro en polvo',
+          '1 cucharadita de miel o sirope'
+        ],
+        steps: [
+          'Pon la avena, el cacao y la miel dentro de un tarro o vaso ancho.',
+          'Vierte la leche encima y remueve con una cuchara hasta que no queden grumos secos.',
+          'Tápalo y déjalo en la nevera toda la noche (mínimo 4 horas).',
+          'Por la mañana remueve, pon unas rodajas de plátano o nueces encima y listo.'
+        ],
+        tip: 'Haz 2 o 3 tarros el domingo por la noche y tienes el desayuno de media semana solucionado.'
+      },
+      {
+        id: 'vago_15',
+        title: 'Torrija Express de Pan de Molde en Sartén',
+        category: 'Desayunos',
+        time: '8 min',
+        laziness: 'Súper fácil',
+        tools: '1 sartén + plato',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=80',
+        description: 'Desayuno de domingo en menos de 10 minutos con ingredientes que siempre hay en casa.',
+        ingredients: [
+          '2 rebanadas gruesas de pan de molde',
+          '1 huevo grande',
+          '80ml de leche',
+          '1 cucharadita de azúcar y canela',
+          '1 nuez de mantequilla'
+        ],
+        steps: [
+          'Bate en un plato hondo el huevo con la leche, el azúcar y la canela.',
+          'Empapa las rebanadas de pan 15 segundos por cada lado sin que lleguen a romperse.',
+          'Derrite la mantequilla en una sartén a fuego medio y dora las rebanadas 2 minutos por cada lado.',
+          'Sirve calientes con un poco más de canela o un chorrito de miel.'
+        ],
+        tip: 'Si usas pan tipo brioche queda el doble de tierno y apenas necesita azúcar.'
+      },
+      {
+        id: 'vago_56',
+        title: 'Tostada Pan Tumaca con Aceite de Oliva Virgen Extra',
+        category: 'Desayunos',
+        time: '4 min',
+        laziness: 'Cero esfuerzo',
+        tools: '1 tostadora',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=800&q=80',
+        description: 'El desayuno mediterráneo más sencillo y agradecido de todos.',
+        ingredients: [
+          '2 rebanadas de pan de pueblo',
+          '1 tomate maduro',
+          '2 cucharadas de aceite de oliva virgen extra',
+          '1 pizca de sal'
+        ],
+        steps: [
+          'Tuesta el pan hasta que esté dorado.',
+          'Parte el tomate por la mitad y frótalo directamente sobre el pan caliente.',
+          'Riega con aceite de oliva y añade una pizca de sal.'
+        ],
+        tip: 'Si frotas medio diente de ajo suavemente antes del tomate gana muchísimo sabor.'
+      },
+      {
+        id: 'vago_57',
+        title: 'Gofres Rápidos en Sandwichera (2 Ingredientes)',
+        category: 'Desayunos',
+        time: '6 min',
+        laziness: 'Súper fácil',
+        tools: 'Sandwichera',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=80',
+        description: 'Truco viral para hacer gofres esponjosos sin tener gofrera.',
+        ingredients: [
+          '1 huevo',
+          '3 cucharadas de harina de avena o trigo',
+          '2 cucharadas de leche',
+          '1 pizca de levadura química'
+        ],
+        steps: [
+          'Mezcla todos los ingredientes en un vaso con un tenedor hasta que no haya grumos.',
+          'Vierte la mezcla en la sandwichera caliente ligeramente engrasada.',
+          'Cierra y cocina 3 minutos hasta que esté dorado.'
+        ],
+        tip: 'Sírvelo con yogur griego y miel o crema de cacao.'
+      },
+
+      // ================= POSTRES =================
+      {
+        id: 'vago_7',
+        title: 'Mug Cake de Chocolate Fundido en 2 Minutos',
+        category: 'Postres',
+        time: '3 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 taza',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
+        description: 'Bizcocho de chocolate tierno con corazón líquido hecho y comido dentro de la misma taza. El remedio definitivo para un antojo dulce nocturno.',
+        ingredients: [
+          '4 cucharadas de harina de trigo',
+          '3 cucharadas de azúcar',
+          '2 cucharadas de cacao puro en polvo',
+          '3 cucharadas de leche',
+          '2 cucharadas de aceite suave',
+          '1 onza de chocolate negro'
+        ],
+        steps: [
+          'Coge una taza grande de desayuno (de al menos 300ml para que no rebose al subir).',
+          'Echa dentro los ingredientes secos: la harina, el azúcar y el cacao en polvo. Mézclalos bien con un tenedor.',
+          'Añade la leche y el aceite, y remueve con el tenedor hasta obtener una crema espesa y sin grumos.',
+          'Clava la onza de chocolate justo en el centro de la masa hasta que quede cubierta.',
+          'Mete la taza en el microondas durante 1 minuto y 15 segundos a 800W.',
+          'Deja reposar 1 minuto antes de meter la cuchara para no quemarte con el chocolate fundido del interior.'
+        ],
+        tip: 'No te pases de tiempo en el microondas: 15 segundos de más pueden dejarlo seco. Si tu microondas es muy potente (1000W), ponlo solo 1 minuto.'
+      },
+      {
+        id: 'vago_10',
+        title: 'Tarta de Queso Rápida en Vaso (Sin Horno)',
+        category: 'Postres',
+        time: '6 min',
+        laziness: 'Sin cocinar',
+        tools: '1 vaso',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80',
+        description: 'Todo el sabor de una cheesecake cremosa montada por capas en un vaso en 5 minutos, sin gelatina, sin horno y sin esperas.',
+        ingredients: [
+          '3 galletas tipo María o Digestive',
+          '100g de queso crema',
+          '2 cucharadas de yogur griego natural',
+          '1 cucharada de miel',
+          '2 cucharadas de mermelada de fresa'
+        ],
+        steps: [
+          'Mete las galletas dentro de una bolsita o envuélvelas en papel de cocina y aplástalas con un vaso hasta hacerlas migas.',
+          'Echa las migas de galleta en el fondo de un vaso ancho y presiónalas ligeramente con una cuchara.',
+          'En un bol pequeño, mezcla el queso crema con el yogur griego y la miel removiendo 30 segundos hasta que quede una crema lisa.',
+          'Vierte la crema de queso encima de la base de galleta en el vaso.',
+          'Corona con las dos cucharadas de mermelada por encima y cómela al momento.'
+        ],
+        tip: 'Si usas galletas Lotus caramelizadas y crema de cacao o dulce de leche por encima, queda a nivel de pastelería.'
       },
       {
         id: 'vago_36',
@@ -1422,6 +1824,74 @@
           'Cubre generosamente con la nata montada y termina con las virutas de chocolate por encima.'
         ],
         tip: 'Unas gotas de vinagre balsámico sobre las fresas antes de poner la nata potencian muchísimo su dulzor natural.'
+      },
+      {
+        id: 'vago_58',
+        title: 'Affogato Italiano (Helado de Vainilla con Café Caliente)',
+        category: 'Postres',
+        time: '2 min',
+        laziness: 'Sin cocinar',
+        tools: '1 copa',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=80',
+        description: 'El postre más elegante de Italia en 2 minutos: contraste frío y caliente irresistible.',
+        ingredients: [
+          '2 bolas de helado de vainilla',
+          '1 café expreso recién hecho bien caliente',
+          '1 galleta barquillo o virutas de chocolate'
+        ],
+        steps: [
+          'Pon las dos bolas de helado de vainilla en un vaso ancho o copa.',
+          'Vierte por encima el café expreso recién hecho.',
+          'Decora con un barquillo y come rápido antes de que se derrita del todo.'
+        ],
+        tip: 'Si usas café descafeinado puedes tomarlo de postre en la cena sin perder el sueño.'
+      },
+      {
+        id: 'vago_59',
+        title: 'Manzana Asada con Canela al Microondas en 4 Minutos',
+        category: 'Postres',
+        time: '4 min',
+        laziness: 'Pereza Máxima',
+        tools: '1 bol',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=800&q=80',
+        description: 'Sabe a tarta de manzana caliente pero sin masa ni horno.',
+        ingredients: [
+          '1 manzana grande lavada',
+          '1 cucharadita de azúcar moreno o miel',
+          '1/2 cucharadita de canela',
+          '1 cucharada de agua'
+        ],
+        steps: [
+          'Quita el corazón de la manzana (o córtala en gajos gruesos) y ponla en un bol.',
+          'Añade la cucharada de agua, el azúcar moreno y la canela.',
+          'Tapa con un plato y cocina 3 minutos y medio en el microondas hasta que esté tierna.'
+        ],
+        tip: 'Acompáñala con una cucharada de yogur griego frío.'
+      },
+      {
+        id: 'vago_60',
+        title: 'Crema Rápida de Yogur, Limón y Galleta (Lemon Pie Express)',
+        category: 'Postres',
+        time: '4 min',
+        laziness: 'Sin cocinar',
+        tools: '1 vaso',
+        servings: '1 pers.',
+        image: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80',
+        description: 'Todo el frescor cítrico de una tarta de limón en vasito en 4 minutos.',
+        ingredients: [
+          '1 yogur griego natural azucarado',
+          '1 cucharada de zumo de limón y ralladura',
+          '2 galletas Digestive trituradas',
+          '1 cucharadita de leche condensada'
+        ],
+        steps: [
+          'Mezcla el yogur griego con el zumo de limón y la leche condensada.',
+          'Pon las galletas trituradas en el fondo de un vaso.',
+          'Vierte la crema de limón encima y decora con ralladura de limón.'
+        ],
+        tip: 'Si lo dejas 15 minutos en la nevera coge aún más cuerpo.'
       }
     ];
 
@@ -1430,20 +1900,33 @@
       recipes = [...DEFAULT_RECIPES];
       localStorage.setItem('vagos_recipes_v1', JSON.stringify(recipes));
     } else {
-      // Añadir automáticamente las recetas nuevas de DEFAULT_RECIPES que aún no estén guardadas
-      let addedNew = false;
+      let updated = false;
+      const defaultMap = new Map(DEFAULT_RECIPES.map(r => [r.id, r]));
+
+      // Actualizar categorías antiguas ("5 Minutos" / "Almuerzos") a las nuevas ("Comidas" / "Meriendas") en recetas base
+      recipes.forEach(r => {
+        const def = defaultMap.get(r.id);
+        if (def) {
+          if (r.category !== def.category) {
+            r.category = def.category;
+            updated = true;
+          }
+          if (r.id === 'vago_1' && r.image.includes('1525351484163')) {
+            r.image = FIXED_EGGS_HAM_IMG;
+            updated = true;
+          }
+        }
+      });
+
+      // Añadir automáticamente todas las nuevas recetas hasta llegar a las 60
       DEFAULT_RECIPES.forEach(defRec => {
         if (!recipes.some(r => r.id === defRec.id)) {
           recipes.push(defRec);
-          addedNew = true;
+          updated = true;
         }
       });
-      const vago1 = recipes.find(r => r.id === 'vago_1');
-      if (vago1 && vago1.image.includes('1525351484163')) {
-        vago1.image = FIXED_EGGS_HAM_IMG;
-        addedNew = true;
-      }
-      if (addedNew) {
+
+      if (updated) {
         localStorage.setItem('vagos_recipes_v1', JSON.stringify(recipes));
       }
     }
@@ -1478,6 +1961,22 @@
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
+    function handleImgError(imgEl, titleText = 'delicious homemade food') {
+      if (imgEl.dataset.fallbackApplied === '2') {
+        imgEl.src = FALLBACK_DISH_IMG;
+        return;
+      }
+      if (imgEl.dataset.fallbackApplied === '1') {
+        imgEl.dataset.fallbackApplied = '2';
+        const kw = encodeURIComponent((titleText || 'food dish').split(' ').slice(0, 3).join(','));
+        imgEl.src = `https://loremflickr.com/800/600/food,${kw}?lock=${Math.floor(Math.random() * 9999)}`;
+        return;
+      }
+      imgEl.dataset.fallbackApplied = '1';
+      const cleanPrompt = encodeURIComponent(`Appetizing realistic food photo of ${titleText}, natural daylight, plated dish`);
+      imgEl.src = `https://image.pollinations.ai/prompt/${cleanPrompt}?width=800&height=600&nologo=true&seed=${Math.floor(Math.random() * 100000)}`;
+    }
+
     function compressBase64Image(dataUrl, maxWidth = 800, quality = 0.78) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1496,7 +1995,7 @@
     }
 
     // ==========================================
-    // GENERACIÓN DE FOTOS CON LA MISMA IA DE GOOGLE
+    // GENERACIÓN Y REGENERACIÓN DE FOTOS REALES DEL PLATO
     // ==========================================
     async function getAvailableGoogleImageModels(apiKey) {
       const fallbackList = [
@@ -1577,81 +2076,175 @@
       throw new Error(lastModError);
     }
 
-    async function generateDishPhotoWithGoogleAI(dishTitle, dishDescriptionOrPrompt, onProgress = null) {
-      if (!geminiApiKey) {
-        return { url: FALLBACK_DISH_IMG, error: 'No hay API Key configurada.' };
+    // Crea un prompt visual en inglés muy preciso a partir del título + ingredientes reales
+    async function buildAccurateEnglishFoodPrompt(title, description, ingredientsList) {
+      const randomStyles = [
+        '45-degree angle food photography on a rustic ceramic plate, natural morning sunlight',
+        'top-down overhead shot on a warm wooden kitchen table, soft window light, appetizing homemade presentation',
+        'close-up macro food photography, shallow depth of field, fresh garnishes, editorial culinary magazine style',
+        'casual cozy dinner table shot, stoneware plate, natural daylight, authentic home-cooked texture'
+      ];
+      const chosenStyle = randomStyles[Math.floor(Math.random() * randomStyles.length)];
+
+      if (geminiApiKey) {
+        try {
+          const promptReq = `Translate and expand this Spanish recipe into a vivid, hyper-specific English visual description (max 45 words) of the finished plated dish for an AI image generator. Mention the exact main ingredients visible on the plate, colors, textures, and plating. Return ONLY the English description, no quotes, no intro.
+Recipe title: ${title}
+Description: ${description}
+Main ingredients: ${ingredientsList}`;
+
+          const candidates = await getCandidateModels(geminiApiKey);
+          for (const modelName of candidates.slice(0, 2)) {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: promptReq }] }]
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const text = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+              if (text && text.length > 10) {
+                return `Realistic food photography of ${text}. ${chosenStyle}, no text, no watermarks.`;
+              }
+            }
+          }
+        } catch {
+          // Si falla la traducción, usamos el prompt directo
+        }
       }
 
-      const angles = [
-        '45-degree angle shot on a rustic ceramic plate',
-        'top-down flatlay food photography on a wooden kitchen table',
-        'close-up appetizing shot with soft natural window light',
-        'casual homemade dinner presentation on a white stoneware plate'
-      ];
-      const randomAngle = angles[Math.floor(Math.random() * angles.length)];
+      return `Realistic appetizing food photography of ${title}, ${description}. Ingredients visible: ${ingredientsList}. ${chosenStyle}, sharp focus, no text, no watermarks.`;
+    }
 
-      const photoPrompt = `Generate a realistic, mouth-watering food photograph of this homemade dish: ${dishTitle}. ${dishDescriptionOrPrompt}. Style: ${randomAngle}, natural daylight, sharp focus, no text, no watermarks.`;
+    // Genera la imagen descargándola como Blob/Base64 real para que quede guardada en la receta y nunca falle al abrir
+    function loadImageAsDataUrlWithTimeout(url, timeoutMs = 18000) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          reject(new Error('Tiempo de espera agotado al generar imagen'));
+        }, timeoutMs);
 
-      const discoveredModels = await getAvailableGoogleImageModels(geminiApiKey);
-      const candidates = savedImageModel
-        ? [savedImageModel, ...discoveredModels.filter(m => m !== savedImageModel)]
-        : discoveredModels;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          clearTimeout(timer);
+          try {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, 800 / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          } catch {
+            // Si CORS impide leer canvas, devolvemos la URL directa verificada
+            resolve(url);
+          }
+        };
+        img.onerror = () => {
+          clearTimeout(timer);
+          reject(new Error('No se pudo cargar la imagen generada'));
+        };
+        img.src = url;
+      });
+    }
 
-      let lastErr = 'Ningún modelo de imagen disponible en tu clave.';
+    async function generateDishPhotoWithAI(dishTitle, dishDescription = '', ingredientsText = '', onProgress = null) {
+      if (onProgress) onProgress('🎨 Describiendo el plato para la foto...');
+      const detailedPrompt = await buildAccurateEnglishFoodPrompt(dishTitle, dishDescription, ingredientsText);
+      lastAiImagePrompt = detailedPrompt;
 
-      for (const modelName of candidates) {
-        if (onProgress) onProgress(`📸 Generando con ${modelName}...`);
-        try {
-          const rawDataUrl = await tryGenerateGoogleImageWithModel(modelName, geminiApiKey, photoPrompt);
-          savedImageModel = modelName;
-          localStorage.setItem('vagos_working_img_model', modelName);
-          const compressed = await compressBase64Image(rawDataUrl, 800, 0.8);
-          return { url: compressed, error: null };
-        } catch (err) {
-          lastErr = err.message;
-          if (savedImageModel === modelName) {
-            savedImageModel = '';
-            localStorage.removeItem('vagos_working_img_model');
+      // 1. Intentar primero con Google AI si el usuario tiene API key con cuota de imagen
+      if (geminiApiKey) {
+        const discoveredModels = await getAvailableGoogleImageModels(geminiApiKey);
+        const candidates = savedImageModel
+          ? [savedImageModel, ...discoveredModels.filter(m => m !== savedImageModel)]
+          : discoveredModels;
+
+        for (const modelName of candidates.slice(0, 3)) {
+          if (onProgress) onProgress(`📸 Probando Google IA (${modelName})...`);
+          try {
+            const rawDataUrl = await tryGenerateGoogleImageWithModel(modelName, geminiApiKey, detailedPrompt);
+            savedImageModel = modelName;
+            localStorage.setItem('vagos_working_img_model', modelName);
+            const compressed = await compressBase64Image(rawDataUrl, 800, 0.82);
+            return { url: compressed, error: null };
+          } catch {
+            if (savedImageModel === modelName) {
+              savedImageModel = '';
+              localStorage.removeItem('vagos_working_img_model');
+            }
           }
         }
       }
 
-      return { url: FALLBACK_DISH_IMG, error: lastErr };
+      // 2. Motor principal de generación de fotos de comida con IA (sin límite de cuota regional)
+      if (onProgress) onProgress('📸 Generando foto realista del plato con IA...');
+      const seed = Math.floor(Math.random() * 9999999) + 1;
+      const encodedPrompt = encodeURIComponent(detailedPrompt);
+      const aiPhotoUrls = [
+        `https://image.pollinations.ai/prompt/${encodedPrompt}?width=800&height=600&model=flux&nologo=true&seed=${seed}`,
+        `https://image.pollinations.ai/prompt/${encodedPrompt}?width=800&height=600&nologo=true&seed=${seed + 77}`
+      ];
+
+      for (const candidateUrl of aiPhotoUrls) {
+        try {
+          const verifiedImage = await loadImageAsDataUrlWithTimeout(candidateUrl, 20000);
+          return { url: verifiedImage, error: null };
+        } catch {
+          // Intentar siguiente semilla/modelo
+        }
+      }
+
+      // 3. Respaldo temático específico por palabras clave del plato (nunca una foto fija genérica)
+      const keywords = encodeURIComponent(
+        (dishTitle || 'homemade dish')
+          .toLowerCase()
+          .replace(/\b(de|con|en|al|a|la|el|los|las|para|vagos|express|rapida|rapido|minutos|min)\b/g, '')
+          .trim()
+          .split(/\s+/)
+          .slice(0, 3)
+          .join(',') || 'food'
+      );
+      const thematicUrl = `https://loremflickr.com/800/600/food,${keywords}?lock=${seed}`;
+      return { url: thematicUrl, error: null };
     }
 
     async function regenerateCurrentAiPhoto() {
       const errBox = document.getElementById('photoGenErrorMsg');
       errBox.classList.add('hidden');
 
-      if (!geminiApiKey) {
-        openSettingsModal();
-        showToast('🔑 Pega primero tu API Key de Gemini');
-        return;
-      }
-
       const btn = document.getElementById('regenPhotoBtn');
+      const overlay = document.getElementById('photoLoadingOverlay');
+      const overlayText = document.getElementById('photoLoadingText');
+      const preview = document.getElementById('photoPreview');
+
       const title = document.getElementById('newTitle').value.trim() || 'Plato casero delicioso';
       const desc = document.getElementById('newDesc').value.trim();
-      const ingredients = document.getElementById('newIngredients').value.trim().split('\n').slice(0, 5).join(', ');
-      const promptToUse = lastAiImagePrompt || `${desc}. Ingredients visible: ${ingredients}`;
+      const ingredients = document.getElementById('newIngredients').value.trim().split('\n').slice(0, 6).join(', ');
 
       btn.disabled = true;
       btn.textContent = '⏳ Generando...';
+      preview.classList.remove('hidden');
+      if (!preview.src) preview.src = FALLBACK_DISH_IMG;
+      overlay.classList.remove('hidden');
 
-      const result = await generateDishPhotoWithGoogleAI(title, promptToUse, (statusTxt) => {
+      const result = await generateDishPhotoWithAI(title, desc, ingredients, (statusTxt) => {
         btn.textContent = statusTxt;
+        overlayText.textContent = statusTxt;
       });
 
-      if (!result.error) {
+      overlay.classList.add('hidden');
+
+      if (result.url) {
         currentRecipeImageUrl = result.url;
-        const preview = document.getElementById('photoPreview');
         preview.src = currentRecipeImageUrl;
         preview.classList.remove('hidden');
-        showToast('📸 Nueva foto generada con Google IA');
+        showToast('📸 ¡Nueva foto generada para este plato!');
       } else {
-        errBox.textContent = 'No se pudo generar la imagen con Google IA: ' + result.error;
+        errBox.textContent = 'No se pudo generar la imagen: ' + (result.error || 'Error de red');
         errBox.classList.remove('hidden');
-        showToast('⚠️ Error al generar foto con IA');
       }
 
       btn.disabled = false;
@@ -1963,7 +2556,7 @@
       const visionPrompt = `Analiza esta foto de una nevera o despensa. 
 1. Identifica todos los alimentos e ingredientes que se ven en la imagen.
 2. Compara esos ingredientes con esta lista de recetas existentes del usuario: ${JSON.stringify(existingRecipesSummary)} y selecciona los IDs de las recetas que se puedan hacer (totalmente o casi totalmente) con lo que se ve en la foto.
-3. Inventa UNA receta nueva estilo "Receta para Vagos" (fácil, rápida, manchando poco, explicada paso a paso con cantidades exactas) usando principalmente los ingredientes de la foto.
+3. Inventa UNA receta nueva estilo "Receta para Vagos" (fácil, rápida, manchando poco, explicada paso a paso con cantidades exactas) usando principalmente los ingredientes de la foto. Ten en cuenta que "Meriendas" son cosas muy sencillas y rápidas de 2-5 min, mientras que "Comidas" y "Cenas" son platos principales.
 4. Incluye OBLIGATORIAMENTE el campo "imagePrompt" con una descripción visual detallada en inglés del plato final emplatado.
 
 Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
@@ -1972,7 +2565,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
   "matchingRecipeIds": ["id_1", "id_2"],
   "newRecipe": {
     "title": "Nombre atractivo del plato",
-    "category": "Una de estas: 5 Minutos, Desayunos, Almuerzos, Cenas, Postres",
+    "category": "Una de estas: Desayunos, Comidas, Meriendas, Cenas, Postres",
     "time": "ej. 12 min",
     "laziness": "ej. Pereza Máxima",
     "tools": "ej. 1 sartén",
@@ -2016,7 +2609,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       }
 
       if (analysisData) {
-        statusBox.textContent = '📸 Generando foto del plato recomendado con Google IA...';
+        statusBox.textContent = '📸 Generando foto realista del plato recomendado...';
         await renderFridgeResults(analysisData, (txt) => { statusBox.textContent = txt; });
         statusBox.classList.add('hidden');
         resultsBox.classList.remove('hidden');
@@ -2044,7 +2637,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       if (matchedRecipes.length > 0) {
         matchingContainer.innerHTML = matchedRecipes.map(r => `
           <div onclick="openDetailModal('${r.id}')" class="flex items-center gap-3 p-3 bg-white border border-stone-200/80 rounded-2xl shadow-2xs active:scale-[0.99] transition cursor-pointer">
-            <img src="${r.image}" onerror="this.src='${FALLBACK_DISH_IMG}'" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-stone-200" />
+            <img src="${r.image}" onerror="handleImgError(this, '${r.title.replace(/'/g, '')}')" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-stone-200" />
             <div class="min-w-0 flex-1">
               <span class="text-[10px] font-extrabold uppercase text-amber-600">${r.category} · ${r.time}</span>
               <h4 class="text-sm font-extrabold text-stone-900 truncate">${r.title}</h4>
@@ -2062,11 +2655,13 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
 
       const newRecContainer = document.getElementById('recommendedNewRecipeCard');
       if (data.newRecipe) {
-        const photoRes = await generateDishPhotoWithGoogleAI(data.newRecipe.title, data.newRecipe.imagePrompt || data.newRecipe.description, onProgress);
+        const ingSummary = (data.newRecipe.ingredients || []).slice(0, 6).join(', ');
+        const photoRes = await generateDishPhotoWithAI(data.newRecipe.title, data.newRecipe.imagePrompt || data.newRecipe.description, ingSummary, onProgress);
+        const validCats = ['Desayunos', 'Comidas', 'Meriendas', 'Cenas', 'Postres'];
         lastFridgeRecommendedRecipe = {
           id: 'fridge_' + Date.now(),
           title: data.newRecipe.title || 'Receta de Nevera IA',
-          category: ['5 Minutos', 'Desayunos', 'Almuerzos', 'Cenas', 'Postres'].includes(data.newRecipe.category) ? data.newRecipe.category : '5 Minutos',
+          category: validCats.includes(data.newRecipe.category) ? data.newRecipe.category : 'Comidas',
           time: data.newRecipe.time || '15 min',
           laziness: data.newRecipe.laziness || 'Cero esfuerzo',
           tools: data.newRecipe.tools || '1 sartén',
@@ -2138,10 +2733,11 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
 
       feed.innerHTML = filtered.map(recipe => {
         const isFav = favorites.includes(recipe.id);
+        const safeTitle = recipe.title.replace(/'/g, '');
         return `
           <article onclick="openDetailModal('${recipe.id}')" class="bg-white rounded-3xl overflow-hidden shadow-xs border border-stone-200/75 active:scale-[0.985] transition cursor-pointer">
             <div class="relative h-56 w-full bg-stone-200">
-              <img src="${recipe.image}" alt="${recipe.title}" onerror="this.src='${FALLBACK_DISH_IMG}'" loading="lazy" class="w-full h-full object-cover" />
+              <img src="${recipe.image}" alt="${recipe.title}" onerror="handleImgError(this, '${safeTitle}')" loading="lazy" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/10 to-transparent"></div>
               
               <div class="absolute top-3.5 left-3.5 flex gap-1.5">
@@ -2223,7 +2819,10 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       if (!recipe) return;
       currentDetailId = id;
 
-      document.getElementById('detailImg').src = recipe.image;
+      const detailImg = document.getElementById('detailImg');
+      delete detailImg.dataset.fallbackApplied;
+      detailImg.src = recipe.image;
+
       document.getElementById('detailCat').textContent = recipe.category;
       document.getElementById('detailLaziness').textContent = recipe.laziness || 'Fácil';
       document.getElementById('detailTitle').textContent = recipe.title;
@@ -2311,6 +2910,7 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       document.getElementById('saveRecipeSubmitBtn').textContent = 'Guardar en Recetas para Vagos';
       document.getElementById('createModeTabs').classList.remove('hidden');
       document.getElementById('photoPreview').classList.add('hidden');
+      document.getElementById('photoLoadingOverlay').classList.add('hidden');
       document.getElementById('photoGenErrorMsg').classList.add('hidden');
       document.getElementById('recipeForm').reset();
       document.getElementById('aiSuccessBanner').classList.add('hidden');
@@ -2341,10 +2941,11 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       document.getElementById('saveRecipeSubmitBtn').textContent = 'Guardar Cambios';
       document.getElementById('createModeTabs').classList.add('hidden');
       document.getElementById('aiSuccessBanner').classList.add('hidden');
+      document.getElementById('photoLoadingOverlay').classList.add('hidden');
       document.getElementById('photoGenErrorMsg').classList.add('hidden');
 
       document.getElementById('newTitle').value = recipe.title;
-      document.getElementById('newCategory').value = recipe.category;
+      document.getElementById('newCategory').value = ['Desayunos', 'Comidas', 'Meriendas', 'Cenas', 'Postres'].includes(recipe.category) ? recipe.category : 'Comidas';
       document.getElementById('newTime').value = recipe.time;
       document.getElementById('newLaziness').value = recipe.laziness || 'Cero esfuerzo';
       document.getElementById('newTools').value = recipe.tools || '1 sartén';
@@ -2450,19 +3051,23 @@ Devuelve ÚNICAMENTE un JSON válido (sin markdown) con esta estructura exacta:
       btn.disabled = true;
       btn.innerHTML = '<span>⏳ Cocinando receta...</span>';
 
-      const promptCompleto = `Eres un chef experto en "Recetas para Vagos": platos deliciosos, rápidos, manchando lo mínimo posible, explicados con todo lujo de detalles, cantidades exactas y tiempos claros para que cualquiera lo haga fácil.
+      const promptCompleto = `Eres un chef experto en "Recetas para Vagos": platos deliciosos, rápidos, manchando lo mínimo posible, explicados con todo lujo de detalles, cantidades exactas y tiempos claros.
+Ten muy en cuenta la diferencia entre categorías:
+- "Meriendas": algo muy sencillo y rápido (2 a 5 minutos, bocadillo rápido, tostada, fruta con algo, snack).
+- "Comidas" y "Cenas": platos principales completos (pasta, arroz, pollo, pescado, huevos, ensalada completa, crema, etc.).
+- "Desayunos" y "Postres": sus respectivos momentos.
 
 Además, DEBES incluir obligatoriamente el campo "imagePrompt" describiendo en inglés con mucho detalle visual cómo se ve el plato ya terminado y servido para generar su fotografía realista.
 
 Devuelve ÚNICAMENTE un JSON válido (sin texto antes ni después, sin bloques markdown) con exactamente estas claves:
 {
   "title": "Nombre atractivo del plato",
-  "category": "Una de estas: 5 Minutos, Desayunos, Almuerzos, Cenas, Postres",
+  "category": "Una de estas: Desayunos, Comidas, Meriendas, Cenas, Postres",
   "time": "ej. 12 min",
   "laziness": "ej. Pereza Máxima o Cero esfuerzo",
   "tools": "ej. 1 sartén o 1 bol",
   "description": "Resumen apetitoso de 2 líneas",
-  "imagePrompt": "Detailed English visual description of the finished plated dish, textures, garnishes and plate",
+  "imagePrompt": "Detailed English visual description of the finished plated dish, exact ingredients visible, textures, garnishes and plate",
   "ingredients": ["ingrediente 1 con cantidad exacta", "ingrediente 2..."],
   "steps": ["Paso 1 muy claro y detallado con tiempos...", "Paso 2..."],
   "tip": "Un consejo práctico para ahorrar tiempo o no fregar"
@@ -2502,8 +3107,9 @@ Petición del usuario: ${promptText}`;
       }
 
       if (recipeData) {
+        const validCats = ['Desayunos', 'Comidas', 'Meriendas', 'Cenas', 'Postres'];
         document.getElementById('newTitle').value = recipeData.title || '';
-        document.getElementById('newCategory').value = ['5 Minutos', 'Desayunos', 'Almuerzos', 'Cenas', 'Postres'].includes(recipeData.category) ? recipeData.category : '5 Minutos';
+        document.getElementById('newCategory').value = validCats.includes(recipeData.category) ? recipeData.category : 'Comidas';
         document.getElementById('newTime').value = recipeData.time || '15 min';
         document.getElementById('newLaziness').value = recipeData.laziness || 'Cero esfuerzo';
         document.getElementById('newTools').value = recipeData.tools || '1 sartén';
@@ -2512,24 +3118,20 @@ Petición del usuario: ${promptText}`;
         document.getElementById('newSteps').value = (recipeData.steps || []).join('\n');
         document.getElementById('newTip').value = recipeData.tip || '';
 
-        statusBox.textContent = '📸 Generando foto realista del plato con Google IA...';
-        lastAiImagePrompt = recipeData.imagePrompt || recipeData.description || recipeData.title || '';
-        const photoResult = await generateDishPhotoWithGoogleAI(recipeData.title, lastAiImagePrompt, (txt) => {
-          statusBox.textContent = txt;
-        });
+        statusBox.textContent = '📸 Generando foto realista exacta del plato con IA...';
+        const ingSummary = (recipeData.ingredients || []).slice(0, 6).join(', ');
+        const photoResult = await generateDishPhotoWithAI(
+          recipeData.title,
+          recipeData.imagePrompt || recipeData.description || '',
+          ingSummary,
+          (txt) => { statusBox.textContent = txt; }
+        );
 
         currentRecipeImageUrl = photoResult.url;
         const preview = document.getElementById('photoPreview');
         preview.src = currentRecipeImageUrl;
         preview.classList.remove('hidden');
-
-        const photoErrBox = document.getElementById('photoGenErrorMsg');
-        if (photoResult.error) {
-          photoErrBox.textContent = 'Nota sobre la foto IA: ' + photoResult.error;
-          photoErrBox.classList.remove('hidden');
-        } else {
-          photoErrBox.classList.add('hidden');
-        }
+        document.getElementById('photoGenErrorMsg').classList.add('hidden');
 
         statusBox.classList.add('hidden');
         document.getElementById('aiSuccessBanner').classList.remove('hidden');
@@ -2601,11 +3203,17 @@ Petición del usuario: ${promptText}`;
       const steps = document.getElementById('newSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
       const tip = document.getElementById('newTip').value.trim();
 
+      const submitBtn = document.getElementById('saveRecipeSubmitBtn');
+      submitBtn.disabled = true;
+
       let finalImage = currentRecipeImageUrl;
       if (!finalImage) {
-        const res = await generateDishPhotoWithGoogleAI(title, description);
+        submitBtn.textContent = '📸 Generando foto del plato...';
+        const res = await generateDishPhotoWithAI(title, description, ingredients.slice(0, 5).join(', '));
         finalImage = res.url;
       }
+
+      submitBtn.disabled = false;
 
       if (editingRecipeId) {
         const idx = recipes.findIndex(r => r.id === editingRecipeId);
